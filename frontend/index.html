@@ -1,0 +1,2213 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>银龄智面完整系统</title>
+  <style>
+    :root{
+      --green:#4aae89;
+      --deep:#277660;
+      --cream:#fff8ec;
+      --orange:#f69a54;
+      --red:#eb6452;
+      --blue:#618dec;
+      --ink:#172033;
+      --muted:#748094;
+      --line:#e8efe9;
+      --panel:#ffffff;
+      --soft:#f5f8f4;
+      --shadow:0 18px 48px rgba(25,47,64,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;
+      color:var(--ink);
+      background:linear-gradient(135deg,#eaf2ff 0%,#fbf7ec 48%,#eaf7ef 100%);
+    }
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .shell{
+      display:grid;
+      grid-template-columns:248px minmax(880px,1fr);
+      gap:22px;
+      min-height:100vh;
+      padding:22px;
+    }
+    .nav{
+      position:sticky;
+      top:22px;
+      height:calc(100vh - 44px);
+      overflow:auto;
+      padding:18px;
+      border-radius:8px;
+      background:rgba(255,255,255,.92);
+      box-shadow:var(--shadow);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .mark{
+      width:44px;
+      height:44px;
+      display:grid;
+      place-items:center;
+      border-radius:8px;
+      color:#fff;
+      background:var(--deep);
+      font-weight:900;
+      font-size:22px;
+      box-shadow:0 10px 22px rgba(39,118,96,.25);
+    }
+    .brand b{display:block;font-size:20px}
+    .brand span{display:block;margin-top:2px;color:var(--muted);font-size:12px}
+    h1,h2,h3,p,b,span,button,.pill,.tile,.check,.status-chip{
+      overflow-wrap:anywhere;
+      word-break:break-word;
+    }
+    button,.tile,.btn,.mini-btn,.tag,.pill,.status-chip{
+      white-space:normal;
+      line-height:1.25;
+    }
+    .nav h3{
+      margin:18px 0 8px;
+      color:var(--deep);
+      font-size:13px;
+      letter-spacing:0;
+    }
+    .nav button{
+      width:100%;
+      display:flex;
+      align-items:center;
+      gap:9px;
+      border:0;
+      border-radius:8px;
+      margin:3px 0;
+      padding:10px 11px;
+      background:transparent;
+      color:#354052;
+      text-align:left;
+      font-weight:700;
+    }
+    .nav button.active,.nav button:hover{background:#eaf7ef;color:var(--deep)}
+    .service-box{
+      margin-top:18px;
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:#f9fffb;
+      color:#536071;
+      font-size:13px;
+    }
+    .service-line{display:flex;align-items:center;gap:8px;font-weight:800;color:#344154}
+    .dot{width:9px;height:9px;border-radius:50%;background:#b7bec8}
+    .dot.ok{background:var(--green)}
+    .dot.err{background:var(--red)}
+    .service-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:12px 0}
+    .mini-btn{
+      border:0;
+      border-radius:8px;
+      padding:9px 6px;
+      background:#edf2f6;
+      color:#405063;
+      font-weight:900;
+      font-size:12px;
+    }
+    .mini-btn.primary{background:var(--green);color:#fff}
+    .mini-btn.warn{background:var(--orange);color:#fff}
+    .mini-btn.on{background:var(--deep);color:#fff}
+    .font-tools{
+      display:grid;
+      grid-template-columns:1fr repeat(3,44px);
+      gap:7px;
+      align-items:center;
+      margin:14px 0 16px;
+      padding:10px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:#fbfefc;
+      color:#465466;
+      font-weight:900;
+    }
+    .font-tools button{
+      min-height:38px;
+      display:grid;
+      place-items:center;
+      border:0;
+      border-radius:8px;
+      margin:0;
+      padding:0;
+      background:#edf2f6;
+      color:#405063;
+      text-align:center;
+      font-weight:900;
+    }
+    .font-tools button.active{background:var(--green);color:#fff}
+    .primary-nav{display:grid;gap:8px}
+    .nav-divider{height:1px;background:var(--line);margin:16px 0}
+    .more-nav{
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:#fff;
+      overflow:hidden;
+    }
+    .more-nav summary{
+      cursor:pointer;
+      padding:12px;
+      color:var(--deep);
+      font-weight:900;
+      list-style:none;
+    }
+    .more-nav summary::-webkit-details-marker{display:none}
+    .more-nav summary::after{content:"展开";float:right;color:#7b8796}
+    .more-nav[open] summary::after{content:"收起"}
+    .more-nav .more-grid{display:grid;gap:4px;padding:0 10px 10px}
+    .more-nav button{min-height:42px;font-size:14px}
+    .control-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+    .control-actions .mini-btn{min-height:36px}
+    .app-frame{
+      min-height:calc(100vh - 44px);
+      border-radius:8px;
+      background:rgba(255,255,255,.72);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .topbar{
+      height:52px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:0 24px;
+      border-bottom:1px solid rgba(225,232,238,.9);
+      background:rgba(255,255,255,.7);
+    }
+    .topbar .spacer{margin-left:auto;flex:1 1 auto}
+    .pill{
+      min-height:32px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:6px 12px;
+      background:#fff;
+      color:#4e596a;
+      font-weight:800;
+      font-size:13px;
+      max-width:100%;
+      text-align:center;
+    }
+    .page{
+      display:none;
+      min-height:calc(100vh - 96px);
+      padding:30px;
+    }
+    .page.show{display:block}
+    .hero-page{
+      display:grid;
+      grid-template-columns:1fr 370px;
+      gap:48px;
+      align-items:center;
+      min-height:calc(100vh - 156px);
+      padding:24px 28px;
+    }
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:36px;line-height:1.2;margin-bottom:10px;letter-spacing:0}
+    h2{font-size:22px;line-height:1.25;margin-bottom:10px;letter-spacing:0}
+    h3{font-size:17px;margin-bottom:8px;letter-spacing:0}
+    p{color:var(--muted);line-height:1.55}
+    .lead{font-size:18px}
+    .section-title{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:20px;
+    }
+    .card,.tile,.panel{
+      border:1px solid rgba(225,234,229,.92);
+      border-radius:8px;
+      background:rgba(255,255,255,.94);
+      box-shadow:0 14px 34px rgba(23,32,51,.08);
+    }
+    .card,.panel{padding:22px}
+    .tile{
+      min-height:118px;
+      padding:18px;
+      text-align:left;
+      color:inherit;
+      transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+    }
+    .tile:hover,.tile.selected{
+      transform:translateY(-2px);
+      border-color:rgba(74,174,137,.55);
+      box-shadow:0 18px 42px rgba(39,118,96,.12);
+    }
+    .tile.selected{outline:2px solid rgba(74,174,137,.35)}
+    .icon-badge{
+      width:42px;
+      height:42px;
+      display:grid;
+      place-items:center;
+      border-radius:8px;
+      margin-bottom:12px;
+      background:#effaf4;
+      color:var(--deep);
+      font-size:21px;
+      font-weight:900;
+    }
+    .icon-badge.orange{background:#fff2e5;color:var(--orange)}
+    .icon-badge.blue{background:#eef4ff;color:var(--blue)}
+    .icon-badge.red{background:#fff0ef;color:var(--red)}
+    .grid-2{display:grid;grid-template-columns:1.08fr .92fr;gap:22px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .metric{padding:17px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+    .metric small{display:block;color:var(--muted);font-weight:800}
+    .metric b{display:block;margin-top:8px;color:var(--deep);font-size:28px}
+    .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .btn{
+      border:0;
+      border-radius:8px;
+      padding:12px 18px;
+      background:var(--green);
+      color:#fff;
+      font-weight:900;
+      box-shadow:0 10px 22px rgba(74,174,137,.22);
+    }
+    .btn.secondary{background:#edf2f6;color:#405063;box-shadow:none}
+    .btn.orange{background:var(--orange);box-shadow:0 10px 22px rgba(246,154,84,.22)}
+    .btn.red{background:var(--red);box-shadow:0 10px 22px rgba(235,100,82,.18)}
+    .btn.blue{background:var(--blue);box-shadow:0 10px 22px rgba(97,141,236,.18)}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .tag-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .tag{
+      border:0;
+      border-radius:999px;
+      padding:10px 18px;
+      background:#dff4eb;
+      color:var(--deep);
+      font-weight:900;
+    }
+    .mock-phone{
+      padding:28px;
+      border-radius:8px;
+      background:#fff;
+      box-shadow:0 22px 60px rgba(23,32,51,.13);
+    }
+    .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+    .quick-grid .tile{min-height:92px;text-align:center;display:grid;place-items:center}
+    .status-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .status-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      border-radius:999px;
+      padding:8px 12px;
+      background:#e4f6ed;
+      color:var(--deep);
+      font-weight:900;
+      font-size:13px;
+    }
+    .status-chip.warn{background:#fff2e5;color:#b65b12}
+    .status-chip.err{background:#fff0ef;color:#b64235}
+    .layout-app{display:grid;grid-template-columns:86px 1fr;gap:22px}
+    .rail{
+      display:flex;
+      flex-direction:column;
+      gap:9px;
+      align-items:center;
+      padding:14px 10px;
+      border-radius:8px;
+      background:#fff;
+      border:1px solid var(--line);
+      min-height:560px;
+    }
+    .rail button{
+      width:62px;
+      min-height:56px;
+      border:0;
+      border-radius:8px;
+      background:transparent;
+      color:#5b6675;
+      font-size:12px;
+      font-weight:900;
+    }
+    .rail button.on,.rail button:hover{background:#eaf7ef;color:var(--deep)}
+    .workspace{min-width:0}
+    .home-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom:20px;
+    }
+    .time{font-size:40px;font-weight:900}
+    .face-card{
+      min-height:210px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      padding:24px;
+      background:#fff7e7;
+    }
+    .avatar{
+      width:132px;
+      height:132px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:#ffe3c6;
+      color:#a65d22;
+      font-size:74px;
+      flex:0 0 auto;
+      position:relative;
+      overflow:hidden;
+    }
+    .avatar.square{border-radius:8px;width:100%;height:260px;background:#fff1db}
+    .camera-feed{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:none;
+      border-radius:inherit;
+      background:#101820;
+    }
+    .camera-live .camera-feed{display:block}
+    .camera-live .camera-placeholder{display:none}
+    .scan-ring{
+      position:absolute;
+      inset:9px;
+      border:3px solid rgba(74,174,137,.7);
+      border-radius:inherit;
+      pointer-events:none;
+    }
+    .check-list{display:grid;gap:10px}
+    .check{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      border:0;
+      padding:10px 12px;
+      border-radius:8px;
+      background:#f7faf7;
+      color:#536071;
+      font-weight:800;
+      text-align:left;
+      min-width:0;
+      flex-wrap:wrap;
+    }
+    .check span,.check b{min-width:0}
+    .check b{color:var(--deep)}
+    .step-shell{display:grid;grid-template-columns:250px 1fr;gap:26px}
+    .steps{display:grid;gap:12px}
+    .step{
+      display:grid;
+      grid-template-columns:34px 1fr;
+      gap:10px;
+      align-items:center;
+      padding:11px;
+      border-radius:8px;
+      color:#8a94a3;
+      background:#fff;
+      border:1px solid var(--line);
+    }
+    .step b:first-child{
+      width:34px;
+      height:34px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:#edf2f6;
+      color:#657284;
+    }
+    .step.on{color:var(--deep);border-color:rgba(74,174,137,.5);background:#f1fbf6}
+    .step.on b:first-child{background:var(--green);color:#fff}
+    .camera-card{
+      display:grid;
+      grid-template-columns:minmax(280px,430px) 1fr;
+      gap:28px;
+      align-items:center;
+    }
+    .camera-preview{
+      height:300px;
+      border-radius:8px;
+      background:#f7efe4;
+      display:grid;
+      place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .camera-preview .camera-placeholder{font-size:88px}
+    .progress-track{
+      height:16px;
+      border-radius:999px;
+      background:#e4ece7;
+      overflow:hidden;
+    }
+    .progress-bar{
+      width:35%;
+      height:100%;
+      border-radius:999px;
+      background:var(--green);
+      transition:width .2s ease;
+    }
+    .speed-card{text-align:center;min-height:160px}
+    .speed-card .number{font-size:30px;font-weight:900;color:var(--green)}
+    .video-layout{display:grid;grid-template-columns:1fr 300px;gap:22px}
+    .video-stage{
+      height:360px;
+      display:grid;
+      place-items:center;
+      border-radius:8px;
+      background:#fff1db;
+      overflow:hidden;
+      position:relative;
+    }
+    .video-stage .camera-placeholder{font-size:110px}
+    .call-name{
+      position:absolute;
+      left:16px;
+      top:16px;
+      border-radius:999px;
+      padding:8px 12px;
+      background:rgba(255,255,255,.86);
+      color:#455366;
+      font-weight:900;
+    }
+    .controls{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+    .controls button{border:0;border-radius:8px;padding:12px 15px;background:#fff;color:#405063;font-weight:900;box-shadow:0 8px 18px rgba(23,32,51,.08)}
+    .controls button.active{background:#eaf7ef;color:var(--deep)}
+    .controls button.danger{background:var(--red);color:#fff}
+    .contact{
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      border:0;
+      border-radius:8px;
+      margin:8px 0;
+      padding:11px 12px;
+      background:#f7faf7;
+      color:#3d4858;
+      font-weight:900;
+      text-align:left;
+    }
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}
+    th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+    th{background:var(--deep);color:#fff}
+    tr:last-child td{border-bottom:0}
+    .status-normal{color:var(--deep);font-weight:900}
+    .status-warn{color:#b65b12;font-weight:900}
+    .status-off{color:#8791a0;font-weight:900}
+    .chart{
+      height:190px;
+      border-radius:8px;
+      background:#fbfdfb;
+      border:1px solid var(--line);
+      overflow:hidden;
+    }
+    .chart svg{width:100%;height:100%}
+    .chart polyline{fill:none;stroke:var(--blue);stroke-width:5}
+    .chart .green{stroke:var(--green)}
+    .donut{
+      width:156px;
+      height:156px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      margin:8px auto 14px;
+      background:conic-gradient(var(--green) 0 322deg,#e8eee9 322deg 360deg);
+      color:var(--deep);
+      font-size:26px;
+      font-weight:900;
+      position:relative;
+    }
+    .donut::after{
+      content:"";
+      position:absolute;
+      width:104px;
+      height:104px;
+      border-radius:50%;
+      background:#fff;
+    }
+    .donut span{position:relative;z-index:1}
+    .confirm-box{
+      display:grid;
+      grid-template-columns:1fr 260px;
+      gap:22px;
+      align-items:stretch;
+    }
+    .confirm-target{
+      display:grid;
+      gap:12px;
+      margin-top:20px;
+    }
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:rgba(21,31,44,.34);
+      padding:20px;
+      z-index:10;
+    }
+    .modal.show{display:flex}
+    .modal-card{
+      width:min(520px,100%);
+      border-radius:8px;
+      padding:24px;
+      background:#fff;
+      box-shadow:0 28px 80px rgba(23,32,51,.25);
+    }
+    .toast{
+      position:fixed;
+      right:24px;
+      bottom:24px;
+      min-width:260px;
+      max-width:420px;
+      display:none;
+      border-radius:8px;
+      padding:14px 16px;
+      background:#172033;
+      color:#fff;
+      box-shadow:0 18px 44px rgba(23,32,51,.25);
+      z-index:20;
+      font-weight:800;
+    }
+    .toast.show{display:block}
+    .face-cursor{
+      position:fixed;
+      left:50vw;
+      top:50vh;
+      width:34px;
+      height:34px;
+      border:3px solid #f6b73c;
+      border-radius:50%;
+      box-shadow:0 0 0 5px rgba(246,183,60,.22),0 10px 26px rgba(23,32,51,.24);
+      transform:translate(-50%,-50%) scale(.8);
+      z-index:30;
+      pointer-events:none;
+      opacity:0;
+      transition:opacity .15s ease, transform .08s linear;
+    }
+    .face-cursor::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:#f6b73c;
+      transform:translate(-50%,-50%);
+    }
+    .face-cursor::before{
+      content:"面控指针";
+      position:absolute;
+      left:28px;
+      top:-18px;
+      white-space:nowrap;
+      border-radius:999px;
+      padding:5px 9px;
+      background:rgba(23,32,51,.86);
+      color:#fff;
+      font-size:12px;
+      font-weight:900;
+    }
+    .face-cursor.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+    .face-cursor.click{transform:translate(-50%,-50%) scale(1.28)}
+    @media (max-width:1100px){
+      .shell{grid-template-columns:1fr}
+      .nav{position:relative;height:auto}
+      .hero-page,.grid-2,.grid-3,.grid-4,.layout-app,.step-shell,.camera-card,.video-layout,.confirm-box{grid-template-columns:1fr}
+      .rail{min-height:auto;flex-direction:row;overflow:auto;justify-content:flex-start}
+      .rail button{flex:0 0 auto}
+      .page{padding:20px}
+    }
+
+    /* 大字版自适应布局：贴近 PDF 稿的宽屏白色画布，同时保证按钮足够大。 */
+    :root{
+      --outer-pad:clamp(14px,1.7vw,34px);
+      --topbar-h:clamp(64px,6.2vh,82px);
+      --gap-lg:clamp(16px,1.45vw,30px);
+      --radius:8px;
+    }
+    html{height:100%}
+    body{
+      height:100%;
+      overflow:hidden;
+      font-size:clamp(18px,1.08vw,22px);
+      background:
+        radial-gradient(circle at 14% 20%,rgba(97,141,236,.18),transparent 30%),
+        radial-gradient(circle at 84% 18%,rgba(246,154,84,.15),transparent 28%),
+        linear-gradient(135deg,#edf4ff 0%,#fbf7ee 50%,#edf8f2 100%);
+    }
+    .shell{
+      width:min(100vw,1920px);
+      height:100dvh;
+      min-height:0;
+      margin:0 auto;
+      padding:var(--outer-pad);
+      gap:var(--gap-lg);
+      grid-template-columns:clamp(248px,18vw,330px) minmax(0,1fr);
+    }
+    .nav{
+      top:var(--outer-pad);
+      height:calc(100dvh - var(--outer-pad) - var(--outer-pad));
+      padding:clamp(18px,1.35vw,26px);
+      border:1px solid rgba(226,235,232,.85);
+      background:rgba(255,255,255,.88);
+      backdrop-filter:blur(14px);
+    }
+    .brand{gap:clamp(12px,1vw,18px);margin-bottom:clamp(18px,2vh,28px)}
+    .mark{
+      width:clamp(52px,4vw,68px);
+      height:clamp(52px,4vw,68px);
+      font-size:clamp(25px,1.8vw,34px);
+    }
+    .brand b{font-size:clamp(22px,1.55vw,30px);line-height:1.15}
+    .brand span{font-size:clamp(14px,.92vw,18px)}
+    .nav h3{
+      margin:clamp(18px,2.1vh,28px) 0 10px;
+      font-size:clamp(16px,1.02vw,20px);
+    }
+    .nav button{
+      min-height:clamp(58px,5.8vh,70px);
+      padding:clamp(11px,1vh,16px) clamp(12px,1vw,18px);
+      border-radius:var(--radius);
+      font-size:clamp(17px,1.05vw,22px);
+      line-height:1.25;
+    }
+    .service-box{
+      padding:clamp(14px,1.1vw,20px);
+      font-size:clamp(15px,.95vw,18px);
+    }
+    .service-actions{
+      grid-template-columns:1fr;
+      gap:10px;
+    }
+    .mini-btn{
+      min-height:clamp(58px,5.5vh,70px);
+      padding:10px 8px;
+      font-size:clamp(15px,.9vw,18px);
+    }
+    .app-frame{
+      height:calc(100dvh - var(--outer-pad) - var(--outer-pad));
+      min-height:0;
+      border:1px solid rgba(226,235,232,.9);
+      background:rgba(255,255,255,.9);
+      backdrop-filter:blur(12px);
+    }
+    .topbar{
+      min-height:var(--topbar-h);
+      height:auto;
+      padding:clamp(12px,1.1vw,20px) clamp(24px,2vw,42px);
+      gap:clamp(10px,1vw,18px);
+      flex-wrap:wrap;
+    }
+    .pill{
+      min-height:clamp(42px,4.2vh,54px);
+      padding:8px clamp(14px,1vw,20px);
+      font-size:clamp(16px,1vw,20px);
+    }
+    .page{
+      height:calc(100dvh - var(--outer-pad) - var(--outer-pad) - var(--topbar-h));
+      min-height:0;
+      overflow:auto;
+      padding:clamp(24px,2.3vw,48px);
+      scrollbar-gutter:stable;
+    }
+    .hero-page{
+      min-height:100%;
+      grid-template-columns:minmax(0,1.15fr) minmax(380px,32vw);
+      gap:clamp(36px,4vw,74px);
+      padding:clamp(18px,2vw,40px);
+    }
+    h1{font-size:clamp(38px,3.1vw,64px);line-height:1.12;margin-bottom:clamp(12px,1.2vh,22px)}
+    h2{font-size:clamp(25px,1.72vw,36px);line-height:1.18;margin-bottom:clamp(10px,1vh,18px)}
+    h3{font-size:clamp(21px,1.34vw,28px);line-height:1.22}
+    p{font-size:clamp(18px,1.08vw,23px);line-height:1.6}
+    .lead{font-size:clamp(22px,1.4vw,28px);max-width:780px}
+    .section-title{margin-bottom:clamp(20px,2.1vh,32px)}
+    .card,.panel{
+      padding:clamp(24px,2vw,38px);
+      border-radius:var(--radius);
+    }
+    .tile{
+      min-height:clamp(148px,15vh,230px);
+      padding:clamp(22px,1.8vw,34px);
+      border-radius:var(--radius);
+      font-size:clamp(18px,1.05vw,22px);
+    }
+    .tile b{font-size:clamp(20px,1.25vw,26px)}
+    .btn,.tag{
+      min-height:clamp(56px,5.4vh,72px);
+      padding:clamp(14px,1.2vw,20px) clamp(22px,1.8vw,34px);
+      font-size:clamp(18px,1.12vw,23px);
+      border-radius:var(--radius);
+    }
+    .actions{gap:clamp(12px,1vw,18px)}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-lg)}
+    .grid-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--gap-lg)}
+    .grid-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:clamp(14px,1.2vw,24px)}
+    .quick-grid{gap:clamp(16px,1.3vw,24px)}
+    .quick-grid .tile{min-height:clamp(116px,13vh,170px)}
+    .status-chip{
+      min-height:42px;
+      padding:9px 16px;
+      font-size:clamp(16px,.98vw,20px);
+    }
+    .mock-phone{
+      padding:clamp(28px,2.3vw,44px);
+      min-height:clamp(420px,50vh,600px);
+      align-self:center;
+    }
+    .icon-badge{
+      width:clamp(56px,4.2vw,76px);
+      height:clamp(56px,4.2vw,76px);
+      margin-bottom:clamp(14px,1.2vh,22px);
+      font-size:clamp(24px,1.6vw,32px);
+    }
+    .layout-app{grid-template-columns:clamp(92px,7.2vw,126px) minmax(0,1fr);gap:var(--gap-lg)}
+    .rail{
+      min-height:calc(100dvh - var(--outer-pad) - var(--outer-pad) - var(--topbar-h) - 80px);
+      padding:clamp(14px,1.1vw,22px) 10px;
+      gap:clamp(10px,1vh,16px);
+    }
+    .rail button{
+      width:clamp(70px,5.4vw,96px);
+      min-height:clamp(64px,6vh,84px);
+      font-size:clamp(15px,.95vw,19px);
+    }
+    .home-head{gap:20px;margin-bottom:clamp(20px,2vh,34px)}
+    .time{font-size:clamp(44px,3.4vw,72px)}
+    .face-card{
+      min-height:clamp(270px,30vh,390px);
+      padding:clamp(28px,2.2vw,44px);
+    }
+    .avatar{
+      width:clamp(150px,10vw,210px);
+      height:clamp(150px,10vw,210px);
+      font-size:clamp(78px,5.2vw,110px);
+    }
+    .check-list{gap:clamp(12px,1.1vh,18px)}
+    .check{
+      min-height:clamp(54px,5.2vh,72px);
+      padding:clamp(12px,1.1vw,18px) clamp(14px,1.3vw,22px);
+      font-size:clamp(17px,1.05vw,22px);
+    }
+    .step-shell{grid-template-columns:clamp(260px,21vw,390px) minmax(0,1fr);gap:var(--gap-lg)}
+    .step{
+      min-height:clamp(74px,8vh,102px);
+      grid-template-columns:clamp(42px,3.3vw,56px) 1fr;
+      padding:clamp(14px,1.2vw,20px);
+    }
+    .step b:first-child{
+      width:clamp(42px,3.3vw,56px);
+      height:clamp(42px,3.3vw,56px);
+      font-size:clamp(18px,1.15vw,24px);
+    }
+    .camera-card{
+      grid-template-columns:minmax(360px,42%) minmax(0,1fr);
+      gap:clamp(26px,2.4vw,46px);
+    }
+    .camera-preview{
+      height:clamp(330px,43vh,520px);
+    }
+    .camera-preview .camera-placeholder{font-size:clamp(78px,5.5vw,120px)}
+    .progress-track{height:clamp(18px,1.7vh,28px)}
+    .speed-card{min-height:clamp(190px,22vh,280px)}
+    .speed-card .number{font-size:clamp(36px,2.6vw,54px)}
+    .video-layout{grid-template-columns:minmax(0,1fr) clamp(320px,24vw,430px);gap:var(--gap-lg)}
+    .video-stage{height:clamp(380px,50vh,620px)}
+    .controls button,.contact{
+      min-height:clamp(56px,5.4vh,72px);
+      padding:clamp(13px,1.1vw,18px) clamp(18px,1.4vw,26px);
+      font-size:clamp(17px,1.05vw,22px);
+    }
+    .metric{padding:clamp(20px,1.6vw,30px)}
+    .metric small{font-size:clamp(16px,.95vw,19px)}
+    .metric b{font-size:clamp(32px,2.4vw,52px)}
+    table{font-size:clamp(16px,1vw,20px)}
+    th,td{padding:clamp(14px,1.15vw,22px)}
+    .chart{height:clamp(220px,25vh,340px)}
+    .donut{
+      width:clamp(180px,12vw,240px);
+      height:clamp(180px,12vw,240px);
+      font-size:clamp(30px,2vw,42px);
+    }
+    .donut::after{
+      width:62%;
+      height:62%;
+    }
+    .confirm-box{grid-template-columns:minmax(0,1fr) clamp(300px,24vw,420px);gap:var(--gap-lg)}
+    .modal-card{width:min(640px,calc(100vw - 36px));padding:clamp(26px,2.2vw,42px)}
+    .toast{font-size:clamp(17px,1vw,20px);padding:18px 22px}
+
+    @media (max-width:1280px){
+      body{overflow:auto}
+      .shell{
+        height:auto;
+        min-height:100dvh;
+        grid-template-columns:1fr;
+      }
+      .nav{
+        position:relative;
+        top:auto;
+        height:auto;
+        max-height:none;
+      }
+      .app-frame{height:auto;min-height:calc(100dvh - var(--outer-pad) - var(--outer-pad))}
+      .page{height:auto;min-height:calc(100dvh - var(--outer-pad) - var(--outer-pad) - var(--topbar-h))}
+      .hero-page,.grid-2,.grid-3,.grid-4,.layout-app,.step-shell,.camera-card,.video-layout,.confirm-box{
+        grid-template-columns:1fr;
+      }
+      .rail{
+        min-height:0;
+        flex-direction:row;
+        overflow:auto;
+        justify-content:flex-start;
+      }
+      .rail button{flex:0 0 auto}
+      .mock-phone{min-height:0}
+    }
+
+    @media (max-width:720px){
+      :root{--outer-pad:10px;--topbar-h:74px}
+      h1{font-size:34px}
+      h2{font-size:25px}
+      p{font-size:18px}
+      .shell{padding:10px;gap:12px}
+      .page{padding:18px}
+      .topbar{padding:10px 14px}
+      .pill{font-size:15px}
+      .nav button,.btn,.tag,.controls button,.contact{min-height:58px}
+      .camera-preview,.video-stage{height:320px}
+      table{display:block;overflow:auto;white-space:nowrap}
+    }
+
+    body[data-font-size="large"] h1{font-size:clamp(42px,2.7vw,58px)}
+    body[data-font-size="large"] h2{font-size:clamp(29px,1.85vw,40px)}
+    body[data-font-size="large"] h3{font-size:clamp(22px,1.25vw,28px)}
+    body[data-font-size="large"] p,
+    body[data-font-size="large"] button,
+    body[data-font-size="large"] .pill,
+    body[data-font-size="large"] .check,
+    body[data-font-size="large"] td,
+    body[data-font-size="large"] th{font-size:1.16em}
+    body[data-font-size="large"] .tile{min-height:clamp(150px,15vh,220px)}
+    body[data-font-size="large"] .nav button{min-height:clamp(68px,6.5vh,82px)}
+
+    body[data-font-size="xlarge"] h1{font-size:clamp(48px,3vw,68px)}
+    body[data-font-size="xlarge"] h2{font-size:clamp(34px,2.1vw,48px)}
+    body[data-font-size="xlarge"] h3{font-size:clamp(25px,1.45vw,34px)}
+    body[data-font-size="xlarge"] p,
+    body[data-font-size="xlarge"] button,
+    body[data-font-size="xlarge"] .pill,
+    body[data-font-size="xlarge"] .check,
+    body[data-font-size="xlarge"] td,
+    body[data-font-size="xlarge"] th{font-size:1.28em}
+    body[data-font-size="xlarge"] .tile{min-height:clamp(170px,17vh,250px)}
+    body[data-font-size="xlarge"] .nav button{min-height:clamp(76px,7.3vh,94px)}
+    body[data-font-size="xlarge"] .topbar{gap:10px;flex-wrap:wrap}
+    .nav .font-tools button{min-height:44px;font-size:18px}
+    body[data-font-size="large"] .nav .font-tools button{min-height:48px;font-size:20px}
+    body[data-font-size="xlarge"] .nav .font-tools button{min-height:52px;font-size:22px}
+    body[data-font-size="large"] .service-actions,
+    body[data-font-size="large"] .control-actions,
+    body[data-font-size="xlarge"] .service-actions,
+    body[data-font-size="xlarge"] .control-actions{grid-template-columns:1fr}
+    body[data-font-size="large"] .pill,
+    body[data-font-size="xlarge"] .pill{flex:1 1 auto}
+    body[data-font-size="large"] .check,
+    body[data-font-size="xlarge"] .check{align-items:flex-start}
+    body[data-font-size="large"] table,
+    body[data-font-size="xlarge"] table{table-layout:fixed}
+    body[data-font-size="large"] th,
+    body[data-font-size="large"] td,
+    body[data-font-size="xlarge"] th,
+    body[data-font-size="xlarge"] td{white-space:normal}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">
+        <div class="mark">Y</div>
+        <div><b>银龄智面</b><span>AI 面部交互系统</span></div>
+      </div>
+      <div class="font-tools" aria-label="字号调节">
+        <span>字号</span>
+        <button id="fontNormalBtn" title="标准字号">A</button>
+        <button id="fontLargeBtn" title="大字号">A+</button>
+        <button id="fontXLBtn" title="特大字号">A++</button>
+      </div>
+      <h3>常用入口</h3>
+      <div class="primary-nav">
+        <button class="active" data-page="elder">老人首页</button>
+        <button data-page="setup">启动设备</button>
+        <button data-page="faceControl">面控操作</button>
+        <button data-page="functions">功能选择</button>
+        <button data-page="call">视频通话</button>
+        <button data-page="record">训练记录</button>
+      </div>
+      <div class="nav-divider"></div>
+      <details class="more-nav">
+        <summary>更多页面</summary>
+        <div class="more-grid">
+          <button data-page="cover">项目概览</button>
+          <button data-page="align">面部对准</button>
+          <button data-page="train">动作练习</button>
+          <button data-page="speed">速度设置</button>
+          <button data-page="consult">线上问诊</button>
+          <button data-page="news">新闻资讯</button>
+          <button data-page="audio">有声听书</button>
+          <button data-page="admin">机构后台</button>
+          <button data-page="profile">用户档案</button>
+          <button data-page="device">设备管理</button>
+          <button data-page="report">月度报告</button>
+          <button data-page="brand">品牌规范</button>
+          <button data-page="scenario">场景选择</button>
+        </div>
+      </details>
+      <div class="service-box">
+        <div class="service-line"><span id="apiDot" class="dot"></span><span id="apiText">正在连接后端...</span></div>
+        <div class="service-actions">
+          <button class="mini-btn primary" id="demoBtn">Demo</button>
+          <button class="mini-btn warn" id="cameraBtn">Camera</button>
+          <button class="mini-btn" id="stopBtn">Stop</button>
+        </div>
+        <div class="control-actions">
+          <button class="mini-btn" id="faceControlBtn">面控指针</button>
+          <button class="mini-btn" id="realMouseBtn">系统鼠标</button>
+          <button class="mini-btn" id="doubleClickBtn">双击 ON</button>
+          <button class="mini-btn" id="scrollControlBtn">滚轮 ON</button>
+          <button class="mini-btn" id="voiceBtn">语音控制</button>
+          <button class="mini-btn" id="speedDownBtn">速度 -</button>
+          <button class="mini-btn" id="speedUpBtn">速度 +</button>
+          <button class="mini-btn" id="speedResetBtn">速度 1</button>
+        </div>
+        <div id="cameraHint">Demo 可直接展示；Camera 会读取本机摄像头。</div>
+      </div>
+    </aside>
+
+    <main class="app-frame">
+      <div class="topbar">
+        <span class="pill" id="modePill">模式 demo</span>
+        <span class="pill" id="facePill">人脸 --</span>
+        <span class="pill" id="blinkPill">眨眼 0</span>
+        <span class="pill" id="controlPill">面控 OFF</span>
+        <span class="pill" id="actionPill">动作 idle</span>
+        <span class="pill" id="voicePill">语音 OFF</span>
+        <span class="pill" id="speedPill">速度 1</span>
+        <span class="spacer"></span>
+        <span class="pill">王爷爷</span>
+        <span class="pill">多云 23°C</span>
+      </div>
+
+      <section id="cover" class="page">
+        <div class="hero-page">
+          <div>
+            <div class="brand">
+              <div class="mark">Y</div>
+              <div><b>银龄智面</b><span>AI 面部交互辅助系统 UI 网页版设计稿</span></div>
+            </div>
+            <h1>不用手，也能自由连接数字世界</h1>
+            <p class="lead">面部动作识别、适老化大字界面、远程陪伴和机构后台管理已经接成可操作流程。</p>
+            <div class="tag-row">
+              <button class="tag" data-page="functions">适老化大字界面</button>
+              <button class="tag" data-page="faceControl">面部动作控制</button>
+              <button class="tag" data-page="admin">机构后台管理</button>
+              <button class="tag" data-page="report">数据报告导出</button>
+            </div>
+          </div>
+          <div class="mock-phone">
+            <h2>早上好，王奶奶</h2>
+            <p>请转动头部选择功能，眨眼确认</p>
+            <div class="quick-grid">
+              <button class="tile" data-action="call"><b>视频通话</b></button>
+              <button class="tile" data-action="consult"><b>线上问诊</b></button>
+              <button class="tile" data-action="news"><b>看新闻</b></button>
+              <button class="tile" data-action="audio"><b>听故事书</b></button>
+            </div>
+            <div class="status-row">
+              <span class="status-chip" id="coverFace">已识别面部</span>
+              <span class="status-chip" id="coverLight">光线良好</span>
+              <span class="status-chip" id="coverControl">可控制</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="brand" class="page">
+        <div class="section-title">
+          <div><h1>品牌规范</h1><p>颜色、字号和核心组件已经作为页面样式落地。</p></div>
+          <button class="btn" data-page="elder">查看老人端</button>
+        </div>
+        <div class="grid-3">
+          <div class="panel"><div class="icon-badge"></div><h3>绿松色 #4AAE89</h3><p>用于主按钮、正向状态和识别成功。</p></div>
+          <div class="panel"><div class="icon-badge orange"></div><h3>橙色 #F69A54</h3><p>用于确认中、训练提示和重点提醒。</p></div>
+          <div class="panel"><div class="icon-badge blue"></div><h3>蓝色 #618DEC</h3><p>用于数据图表、连接服务和报告内容。</p></div>
+        </div>
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h2>字号规范</h2>
+            <div class="check-list">
+              <div class="check"><span>页面标题</span><b>32-36px</b></div>
+              <div class="check"><span>按钮文字</span><b>16-20px</b></div>
+              <div class="check"><span>适老提示</span><b>18-24px</b></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>核心组件</h2>
+            <div class="actions">
+              <button class="btn" data-page="setup">开始使用</button>
+              <button class="btn secondary" data-page="align">重新校准</button>
+              <button class="btn orange" data-action="help">呼叫帮助</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scenario" class="page">
+        <div class="section-title">
+          <div><h1>从居家到机构，形成可复制服务模式</h1><p>同一套界面适配居家、社区康养站与养老机构。</p></div>
+        </div>
+        <div class="grid-3">
+          <button class="tile" data-page="setup"><div class="icon-badge">家</div><h2>居家场景</h2><p>视频通话、问诊、新闻和听书。</p></button>
+          <button class="tile" data-page="setup"><div class="icon-badge orange">站</div><h2>社区康养站</h2><p>公共设备协助陪伴与训练。</p></button>
+          <button class="tile" data-page="admin"><div class="icon-badge blue">院</div><h2>养老机构</h2><p>多设备管理、训练记录和月报。</p></button>
+        </div>
+      </section>
+
+      <section id="setup" class="page">
+        <div class="step-shell">
+          <div class="steps">
+            <div class="step on"><b>1</b><div><b>连接摄像头</b><p>检查设备状态</p></div></div>
+            <div class="step"><b>2</b><div><b>面部对准</b><p>校准识别范围</p></div></div>
+            <div class="step"><b>3</b><div><b>动作练习</b><p>眨眼和张嘴</p></div></div>
+            <div class="step"><b>4</b><div><b>完成设置</b><p>选择速度</p></div></div>
+          </div>
+          <div class="panel camera-card">
+            <div class="camera-preview" id="setupPreview">
+              <img class="camera-feed" id="setupFeed" alt="摄像头画面">
+              <div class="camera-placeholder">摄像头</div>
+            </div>
+            <div>
+              <h1>欢迎使用银龄智面</h1>
+              <p>点击 Camera 后，系统会检查 opencv、numpy、dlib、模型文件和摄像头权限。</p>
+              <div class="check-list">
+                <div class="check"><span>后端服务</span><b id="backendCheck">连接中</b></div>
+                <div class="check"><span>摄像头模式</span><b id="cameraCheck">待检测</b></div>
+                <div class="check"><span>模型文件</span><b id="modelCheck">待检测</b></div>
+              </div>
+              <div class="actions" style="margin-top:18px">
+                <button class="btn orange" id="setupCameraBtn">启动 Camera</button>
+                <button class="btn" data-page="align">下一步</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="align" class="page">
+        <div class="step-shell">
+          <div class="steps">
+            <div class="step"><b>1</b><div><b>连接摄像头</b><p>检查设备状态</p></div></div>
+            <div class="step on"><b>2</b><div><b>面部对准</b><p>校准识别范围</p></div></div>
+            <div class="step"><b>3</b><div><b>动作练习</b><p>眨眼和张嘴</p></div></div>
+            <div class="step"><b>4</b><div><b>完成设置</b><p>选择速度</p></div></div>
+          </div>
+          <div class="panel camera-card">
+            <div class="camera-preview" id="alignPreview">
+              <img class="camera-feed" id="alignFeed" alt="面部对准画面">
+              <div class="camera-placeholder">人脸</div>
+              <div class="scan-ring"></div>
+            </div>
+            <div>
+              <h1>面部对准</h1>
+              <div class="check-list">
+                <div class="check"><span>识别状态</span><b id="faceStatus">正在读取</b></div>
+                <div class="check"><span>Pitch / Yaw / Roll</span><b id="poseStatus">0 / 0 / 0</b></div>
+                <div class="check"><span>口型</span><b id="mouthStatus">closed</b></div>
+              </div>
+              <div class="actions" style="margin-top:18px">
+                <button class="btn secondary" data-page="setup">返回</button>
+                <button class="btn" data-page="train">继续</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="train" class="page">
+        <div class="section-title">
+          <div><h1>请跟着练习 3 个动作</h1><p>训练进度会跟随识别率和按钮操作更新。</p></div>
+          <button class="btn" data-page="speed">下一步</button>
+        </div>
+        <div class="grid-3">
+          <button class="tile train-card selected" data-train="raise"><div class="icon-badge">抬</div><h2>轻轻抬头</h2><p>当前 Pitch：<b id="pitchText">0</b></p></button>
+          <button class="tile train-card" data-train="blink"><div class="icon-badge orange">眨</div><h2>眨一下眼</h2><p>已识别眨眼：<b id="blinkText">0</b></p></button>
+          <button class="tile train-card" data-train="mouth"><div class="icon-badge blue">张</div><h2>张一下嘴</h2><p>当前口型：<b id="mouthText">closed</b></p></button>
+        </div>
+        <div class="panel" style="margin-top:22px">
+          <div class="home-head"><b>训练进度</b><b id="progressText">35%</b></div>
+          <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        </div>
+      </section>
+
+      <section id="speed" class="page">
+        <div class="section-title">
+          <div><h1>选择适合您的控制速度</h1><p>当前选择会写入本页状态，用于面控训练确认速度。</p></div>
+        </div>
+        <div class="grid-4" id="speedGrid">
+          <button class="tile speed-card selected" data-speed="1"><div class="number">1</div><h2>超慢</h2><p>录屏推荐，最稳</p></button>
+          <button class="tile speed-card" data-speed="2"><div class="number">2</div><h2>慢速</h2><p>适合初次使用</p></button>
+          <button class="tile speed-card" data-speed="3"><div class="number">3</div><h2>标准</h2><p>熟练后使用</p></button>
+          <button class="tile speed-card" data-speed="4"><div class="number">4</div><h2>快速</h2><p>仅测试使用</p></button>
+        </div>
+        <div class="actions" style="justify-content:center;margin-top:26px">
+          <button class="btn secondary" data-page="train">返回</button>
+          <button class="btn" data-page="elder">完成设置</button>
+        </div>
+      </section>
+
+      <section id="elder" class="page show">
+        <div class="layout-app">
+          <div class="rail">
+            <button class="on" data-page="elder">首页</button>
+            <button data-action="contacts">联系人</button>
+            <button data-page="record">健康</button>
+            <button data-page="record">记录</button>
+            <button data-page="device">设备</button>
+            <button data-action="help">帮助</button>
+          </div>
+          <div class="workspace">
+            <div class="home-head">
+              <div><h1>早上好，王爷爷</h1><p>今天是 2026 年 5 月 20 日，欢迎使用银龄智面。</p></div>
+              <div class="time">10:05</div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <div class="card face-card">
+                  <div>
+                    <h2>用微笑掌控科技</h2>
+                    <p id="elderStatusText">智能检测当前面部控制状态。</p>
+                    <div class="actions"><button class="btn" data-page="faceControl">开始学习</button><button class="btn secondary" data-page="functions">功能面板</button></div>
+                  </div>
+                  <div class="avatar"><span class="camera-placeholder">人</span></div>
+                </div>
+                <div class="grid-4" style="margin-top:18px">
+                  <button class="tile" data-action="call"><div class="icon-badge">视</div><b>视频通话</b><p>进入亲友视频</p></button>
+                  <button class="tile" data-action="consult"><div class="icon-badge blue">诊</div><b>线上问诊</b><p>查看问诊服务</p></button>
+                  <button class="tile" data-action="news"><div class="icon-badge orange">闻</div><b>看新闻</b><p>了解最新资讯</p></button>
+                  <button class="tile" data-action="audio"><div class="icon-badge red">听</div><b>听故事书</b><p>播放音频节目</p></button>
+                </div>
+              </div>
+              <div class="panel">
+                <h2>今日状态</h2>
+                <div class="check-list">
+                  <div class="check"><span>面部识别</span><b id="todayFace">--</b></div>
+                  <div class="check"><span>眨眼确认</span><b id="todayBlink">0 次</b></div>
+                  <div class="check"><span>训练时长</span><b id="todayMinutes">18 分钟</b></div>
+                  <div class="check"><span>识别成功率</span><b id="todayRate">89.6%</b></div>
+                </div>
+                <div class="actions" style="margin-top:18px">
+                  <button class="btn secondary" data-page="record">训练记录</button>
+                  <button class="btn orange" data-action="emergency">紧急呼叫</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="functions" class="page">
+        <div class="layout-app">
+          <div class="rail">
+            <button data-page="elder">首页</button>
+            <button class="on" data-page="functions">功能</button>
+            <button data-page="record">健康</button>
+            <button data-action="help">帮助</button>
+          </div>
+          <div class="workspace">
+            <div class="section-title"><div><h1>请选择功能</h1><p>所有功能卡片均可点击，面控训练会进入确认流程。</p></div></div>
+            <div class="grid-2">
+              <div class="grid-2">
+                <button class="tile" data-action="call"><div class="icon-badge">视</div><h2>视频通话</h2><p>与家人朋友视频聊天</p></button>
+                <button class="tile" data-action="news"><div class="icon-badge orange">闻</div><h2>看新闻</h2><p>查看生活资讯</p></button>
+                <button class="tile" data-action="audio"><div class="icon-badge blue">听</div><h2>听书</h2><p>收听有声读物</p></button>
+                <button class="tile" data-action="help"><div class="icon-badge red">助</div><h2>帮助</h2><p>联系护理员</p></button>
+              </div>
+              <div class="panel">
+                <h2>面部控制</h2>
+                <div class="avatar" style="margin:8px auto 18px"><span>人</span><div class="scan-ring"></div></div>
+                <div class="check-list">
+                  <div class="check"><span>抬头移动</span><b>可用</b></div>
+                  <div class="check"><span>眨眼确认</span><b id="functionBlink">0 次</b></div>
+                  <div class="check"><span>张嘴暂停</span><b id="functionMouth">closed</b></div>
+                </div>
+                <button class="btn" style="width:100%;margin-top:18px" data-page="faceControl">进入面控训练</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faceControl" class="page">
+        <div class="layout-app">
+          <div class="rail">
+            <button data-page="elder">首页</button>
+            <button class="on" data-page="faceControl">面控</button>
+            <button data-action="help">帮助</button>
+          </div>
+          <div class="workspace">
+            <div class="confirm-box">
+              <div>
+                <h1>请选择您要打开的功能</h1>
+                <p>选择后可以点击“模拟眨眼确认”完成动作，也可以直接取消。</p>
+                <div class="confirm-target">
+                  <button class="tile selected" data-confirm="call"><h2>视频通话</h2><p>进入亲友视频通话。</p></button>
+                  <button class="tile" data-confirm="news"><h2>看新闻</h2><p>切换到资讯阅读。</p></button>
+                  <button class="tile" data-confirm="audio"><h2>听故事书</h2><p>切换到音频播放。</p></button>
+                </div>
+              </div>
+              <div class="panel" style="text-align:center">
+                <h2>正在确认点击</h2>
+                <p>当前选中：<b id="confirmTarget">视频通话</b></p>
+                <p id="confirmStatus">保持眨眼，系统会确认后打开。</p>
+                <div class="donut" id="confirmDonut"><span>0.8s</span></div>
+                <div class="actions" style="justify-content:center">
+                  <button class="btn" id="confirmBlinkBtn">模拟眨眼确认</button>
+                  <button class="btn secondary" data-page="elder">取消</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="call" class="page">
+        <div class="layout-app">
+          <div class="rail">
+            <button data-page="elder">首页</button>
+            <button class="on" data-page="call">通话</button>
+            <button data-action="help">帮助</button>
+          </div>
+          <div class="workspace">
+            <div class="home-head">
+              <div><h1>下午好，王爷爷</h1><p>现在正在与 <b id="callPerson">孙女婷婷</b> 通话。</p></div>
+              <span class="pill" id="callState">通话中</span>
+            </div>
+            <div class="video-layout">
+              <div>
+                <div class="video-stage" id="callPreview">
+                  <img class="camera-feed" id="callFeed" alt="通话摄像头画面">
+                  <div class="camera-placeholder">人</div>
+                  <div class="call-name" id="callNameTag">孙女婷婷</div>
+                </div>
+                <div class="controls">
+                  <button class="active" id="toggleCameraBtn">摄像头 开</button>
+                  <button class="active" id="toggleVolumeBtn">音量 70%</button>
+                  <button class="danger" id="hangupBtn">挂断</button>
+                  <button class="active" id="toggleMicBtn">麦克风 开</button>
+                  <button id="chatBtn">聊天</button>
+                </div>
+              </div>
+              <div class="panel">
+                <h2>最近联系人</h2>
+                <button class="contact" data-contact="孙女婷婷"><span>孙女婷婷</span><b>呼叫</b></button>
+                <button class="contact" data-contact="女儿王霞"><span>女儿王霞</span><b>呼叫</b></button>
+                <button class="contact" data-contact="儿子王强"><span>儿子王强</span><b>呼叫</b></button>
+                <h2 style="margin-top:22px">面部控制状态</h2>
+                <div class="check-list">
+                  <div class="check"><span>人脸</span><b id="callFaceStatus">--</b></div>
+                  <div class="check"><span>系统状态</span><b id="callSystemStatus">PAUSED</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="consult" class="page">
+        <div class="layout-app">
+          <div class="rail">
+            <button data-page="elder">首页</button>
+            <button class="on" data-page="consult">问诊</button>
+            <button data-page="record">记录</button>
+            <button data-action="help">帮助</button>
+          </div>
+          <div class="workspace">
+            <div class="home-head">
+              <div><h1>线上问诊</h1><p>家庭医生在线，适合慢病复诊和用药咨询。</p></div>
+              <span class="pill">排队 2 人</span>
+            </div>
+            <div class="grid-2">
+              <div class="panel">
+                <h2>当前预约</h2>
+                <div class="check-list">
+                  <div class="check"><span>医生</span><b>李医生</b></div>
+                  <div class="check"><span>科室</span><b>全科门诊</b></div>
+                  <div class="check"><span>预计等待</span><b>6 分钟</b></div>
+                </div>
+                <div class="actions" style="margin-top:18px">
+                  <button class="btn" data-page="call">进入视频问诊</button>
+                  <button class="btn secondary" data-page="elder">返回首页</button>
+                </div>
+              </div>
+              <div class="panel">
+                <h2>面控提示</h2>
+                <p>转动头部移动面控指针，眨眼选择“进入视频问诊”。连续眨眼可触发双击。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="news" class="page">
+        <div class="layout-app">
+          <div class="rail">
+            <button data-page="elder">首页</button>
+            <button class="on" data-page="news">新闻</button>
+            <button data-page="audio">听书</button>
+          </div>
+          <div class="workspace">
+            <div class="section-title"><div><h1>今日新闻</h1><p>大字版资讯阅读，支持面控滚动。</p></div></div>
+            <div class="grid-2">
+              <button class="tile"><h2>社区康养站新增面部交互设备</h2><p>居民可通过眨眼确认、头部移动完成视频通话与资讯阅读。</p></button>
+              <button class="tile"><h2>银发数字服务进社区</h2><p>护理员可远程查看训练记录，帮助老人稳定使用。</p></button>
+              <button class="tile"><h2>慢病复诊线上化</h2><p>家庭医生支持视频问诊和用药提醒。</p></button>
+              <button class="tile"><h2>适老化应用升级</h2><p>更大字号、更少层级、更明确反馈。</p></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="audio" class="page">
+        <div class="layout-app">
+          <div class="rail">
+            <button data-page="elder">首页</button>
+            <button data-page="news">新闻</button>
+            <button class="on" data-page="audio">听书</button>
+          </div>
+          <div class="workspace">
+            <div class="home-head">
+              <div><h1>有声听书</h1><p>当前播放《老北京故事》第 3 集。</p></div>
+              <span class="pill">播放中</span>
+            </div>
+            <div class="grid-3">
+              <button class="tile"><div class="icon-badge">播</div><h2>播放/暂停</h2><p>眨眼确认当前按钮。</p></button>
+              <button class="tile"><div class="icon-badge orange">上</div><h2>上一集</h2><p>双眨眼快速切换。</p></button>
+              <button class="tile"><div class="icon-badge blue">下</div><h2>下一集</h2><p>面控指针选择。</p></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="helpPage" class="page">
+        <div class="section-title">
+          <div><h1>帮助与紧急联系</h1><p>护理员、家属和紧急呼叫入口。</p></div>
+        </div>
+        <div class="grid-3">
+          <button class="tile" data-page="call"><div class="icon-badge">护</div><h2>联系护理员</h2><p>王护士在线。</p></button>
+          <button class="tile" data-page="call"><div class="icon-badge orange">家</div><h2>联系家属</h2><p>呼叫孙女婷婷。</p></button>
+          <button class="tile"><div class="icon-badge red">急</div><h2>紧急呼叫</h2><p>已同步护理站。</p></button>
+        </div>
+      </section>
+
+      <section id="profile" class="page">
+        <div class="section-title">
+          <div><h1>用户档案与设置</h1><p>控制设置可在页面内直接切换。</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="avatar" style="margin-bottom:14px"><span>人</span></div>
+            <h2>王爷爷</h2>
+            <p>78 岁 ｜ 老人 ID：2026-5-20-01</p>
+            <div class="tag-row"><span class="status-chip">轻微手抖</span><span class="status-chip">操作较慢</span><span class="status-chip">语音较弱</span></div>
+          </div>
+          <div class="panel">
+            <h2>交互控制设置</h2>
+            <div class="check-list">
+              <button class="check setting-toggle" data-setting="光标速度"><span>光标速度</span><b id="cursorSetting">中等</b></button>
+              <button class="check setting-toggle" data-setting="眨眼确认"><span>眨眼确认</span><b id="blinkSetting">开启</b></button>
+              <button class="check setting-toggle" data-setting="点头模式"><span>点头模式</span><b id="nodSetting">灵敏</b></button>
+              <button class="check setting-toggle" data-setting="张嘴暂停"><span>张嘴暂停</span><b id="mouthSetting">开启</b></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="record" class="page">
+        <div class="section-title">
+          <div><h1>王爷爷 · 今日训练记录</h1><p>社区康养站 设备 A-03</p></div>
+          <button class="btn secondary" data-page="report">查看月报</button>
+        </div>
+        <div class="grid-4">
+          <div class="metric"><small>使用时长</small><b id="recordMinutes">18分钟</b></div>
+          <div class="metric"><small>成功点击</small><b id="recordClicks">46次</b></div>
+          <div class="metric"><small>误触次数</small><b id="recordFalse">3次</b></div>
+          <div class="metric"><small>识别失败</small><b id="recordFail">2次</b></div>
+        </div>
+        <div class="grid-2" style="margin-top:22px">
+          <div class="panel"><h2>动作识别稳定度</h2><div class="chart"><svg viewBox="0 0 480 180"><polyline points="20,145 90,105 160,124 230,80 300,58 370,36 440,58"/></svg></div></div>
+          <div class="panel"><h2>优化建议</h2><p>1. 保持标准控制速度训练。</p><p>2. 适当延长眨眼确认时间。</p><p>3. 保持面部与摄像头距离稳定。</p></div>
+        </div>
+      </section>
+
+      <section id="admin" class="page">
+        <div class="layout-app">
+          <div class="rail">
+            <button class="on" data-page="admin">首页</button>
+            <button data-page="profile">档案</button>
+            <button data-page="record">训练</button>
+            <button data-page="device">设备</button>
+            <button data-page="report">报告</button>
+          </div>
+          <div class="workspace">
+            <div class="section-title"><div><h1>机构后台</h1><p>欢迎回来，王护士。</p></div></div>
+            <div class="grid-4">
+              <div class="metric"><small>当前设备总数</small><b>128台</b></div>
+              <div class="metric"><small>今日活跃老人</small><b>86人</b></div>
+              <div class="metric"><small>今日使用时长</small><b id="adminMinutes">18m</b></div>
+              <div class="metric"><small>训练成功率</small><b id="adminRate">89.6%</b></div>
+            </div>
+            <div class="grid-2" style="margin-top:22px">
+              <div class="panel"><h2>使用时长趋势</h2><div class="chart"><svg viewBox="0 0 480 180"><polyline points="20,145 90,55 160,95 230,45 300,80 370,35 440,65"/><polyline class="green" points="20,125 90,85 160,75 230,110 300,95 370,55 440,35"/></svg></div></div>
+              <div class="panel"><h2>告警中心</h2><div class="check-list"><button class="check" data-page="device"><span>设备 A-03 电量低于20%</span><b>处理</b></button><button class="check" data-page="record"><span>王爷爷长时间未训练</span><b>查看</b></button><div class="check"><span>后端服务</span><b id="adminRunStatus">稳定</b></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="device" class="page">
+        <div class="section-title">
+          <div><h1>设备管理</h1><p>设备表格已连接后端数据，可新增演示设备。</p></div>
+          <button class="btn" id="addDeviceBtn">添加新设备</button>
+        </div>
+        <div class="panel">
+          <table id="deviceTable">
+            <thead><tr><th>设备号</th><th>位置</th><th>绑定用户</th><th>状态</th><th>版本</th><th>操作</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="report" class="page">
+        <div class="section-title">
+          <div><h1>月度使用报告</h1><p>2026 年 5 月银龄智面家庭服务站</p></div>
+          <button class="btn" id="exportReportBtn">导出PDF</button>
+        </div>
+        <div class="grid-3">
+          <div class="panel"><h2>服务摘要</h2><p>服务老人：<b>86人</b></p><p>累计使用：<b>31.4小时</b></p><p>建议跟进：<b>12人</b></p></div>
+          <div class="panel" style="text-align:center"><h2>识别表现</h2><div class="donut"><span id="reportDonut">89.6%</span></div><p>眨眼识别 92% ｜ 张嘴暂停 87%</p></div>
+          <div class="panel"><h2>技术支持</h2><div class="check-list"><div class="check"><span>Head Pose</span><b>正常</b></div><div class="check"><span>Landmark</span><b>正常</b></div><div class="check"><span>Local CPU</span><b>本地运行</b></div></div></div>
+        </div>
+        <div class="panel" style="margin-top:22px;text-align:center"><b>本月系统运行稳定，建议继续扩大试点。</b></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <h2 id="modalTitle">提示</h2>
+      <p id="modalBody">内容</p>
+      <div class="actions" id="modalActions"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="face-cursor" id="faceCursor"></div>
+
+  <script>
+    const state = {
+      status: null,
+      selectedConfirm: "call",
+      speed: Number(localStorage.getItem("silverFacePointerSpeed") || 1),
+      micOn: true,
+      cameraOn: true,
+      volume: 70,
+      callPerson: "孙女婷婷",
+      callActive: true,
+      progressBonus: 0,
+      deviceRows: [],
+      cursorX: window.innerWidth * 0.55,
+      cursorY: window.innerHeight * 0.50,
+      cursorVX: 0,
+      cursorVY: 0,
+      cursorVisible: false,
+      cursorLastTs: 0,
+      lastBlinkCount: 0,
+      lastDoubleClickCount: 0,
+      lastVirtualScroll: 0,
+      faceControlEnabled: false,
+      realMouseEnabled: false,
+      doubleClickEnabled: true,
+      scrollEnabled: true,
+      fontSize: localStorage.getItem("silverFaceFontSize") || "normal",
+      voiceEnabled: false,
+      voiceReady: Boolean(window.SpeechRecognition || window.webkitSpeechRecognition),
+      recognition: null,
+      staticDemo: location.hostname.endsWith(".github.io"),
+      staticNoticeShown: false
+    };
+
+    const actionInfo = {
+      call: { title: "视频通话", body: "已准备呼叫最近联系人，进入通话页面后可切换联系人和控制麦克风、摄像头。", page: "call" },
+      consult: { title: "线上问诊", body: "已为王爷爷预约家庭医生线上问诊，当前排队 2 人，预计等待 6 分钟。", page: "consult" },
+      news: { title: "看新闻", body: "今日新闻已打开。", page: "news" },
+      audio: { title: "听故事书", body: "正在播放《老北京故事》第 3 集。", page: "audio" },
+      help: { title: "帮助", body: "已通知护理员王护士。", page: "helpPage" },
+      emergency: { title: "紧急呼叫", body: "紧急呼叫已发出。", page: "helpPage" },
+      contacts: { title: "联系人", body: "最近联系人：孙女婷婷、女儿王霞、儿子王强。", page: "call" }
+    };
+
+    function $(id){ return document.getElementById(id); }
+    function setText(id, value){ const el = $(id); if(el) el.textContent = value; }
+    function staticStatus(){
+      return {
+        mode: "online demo",
+        running: true,
+        systemActive: state.faceControlEnabled,
+        controlEnabled: state.faceControlEnabled,
+        realMouseEnabled: false,
+        clickEnabled: true,
+        doubleClickEnabled: state.doubleClickEnabled,
+        scrollEnabled: state.scrollEnabled,
+        cameraFrameAvailable: false,
+        cameraError: "在线静态演示不运行本机摄像头识别",
+        message: "在线静态演示：可体验页面流程、字号和语音指令",
+        faceDetected: false,
+        blinkCount: 0,
+        doubleClickCount: 0,
+        scrollCount: 0,
+        cursorDx: 0,
+        cursorDy: 0,
+        gazeDirection: "center",
+        lastAction: "demo",
+        pitch: "0.0",
+        yaw: "0.0",
+        roll: "0.0",
+        mouthShape: "closed",
+        recognitionRate: 0,
+        trainingMinutes: 0,
+        successClicks: 0,
+        falseTouches: 0,
+        failedDetections: 0
+      };
+    }
+    function showToast(message){
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+    function openModal(title, body, actions = [{ label:"知道了", fn: closeModal }]){
+      setText("modalTitle", title);
+      setText("modalBody", body);
+      const box = $("modalActions");
+      box.innerHTML = "";
+      actions.forEach(action => {
+        const btn = document.createElement("button");
+        btn.className = action.kind ? "btn " + action.kind : "btn";
+        btn.textContent = action.label;
+        btn.addEventListener("click", action.fn);
+        box.appendChild(btn);
+      });
+      $("modal").classList.add("show");
+    }
+    function closeModal(){ $("modal").classList.remove("show"); }
+
+    function applyFontSize(size, silent = false){
+      state.fontSize = size;
+      document.body.dataset.fontSize = size;
+      localStorage.setItem("silverFaceFontSize", size);
+      ["fontNormalBtn","fontLargeBtn","fontXLBtn"].forEach(id => $(id)?.classList.remove("active"));
+      const activeId = size === "xlarge" ? "fontXLBtn" : size === "large" ? "fontLargeBtn" : "fontNormalBtn";
+      $(activeId)?.classList.add("active");
+      if(!silent) showToast(size === "xlarge" ? "已切换为特大字号" : size === "large" ? "已切换为大字号" : "已切换为标准字号");
+    }
+
+    function updateVoiceUI(){
+      $("voiceBtn").classList.toggle("on", state.voiceEnabled);
+      setText("voiceBtn", state.voiceEnabled ? "语音 ON" : "语音控制");
+      setText("voicePill", state.voiceEnabled ? "语音 ON" : "语音 OFF");
+    }
+
+    function startVoiceControl(){
+      if(!state.voiceReady){
+        showToast("当前浏览器不支持语音识别，建议使用 Chrome 或 Edge");
+        return;
+      }
+      const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(!state.recognition){
+        const recognition = new Recognition();
+        recognition.lang = "zh-CN";
+        recognition.continuous = true;
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        recognition.onresult = event => {
+          const result = event.results[event.results.length - 1];
+          if(!result || !result[0]) return;
+          handleVoiceCommand(result[0].transcript.trim());
+        };
+        recognition.onerror = event => {
+          showToast("语音识别异常：" + (event.error || "未知错误"));
+        };
+        recognition.onend = () => {
+          if(state.voiceEnabled){
+            try{ recognition.start(); }catch(e){}
+          }
+        };
+        state.recognition = recognition;
+      }
+      state.voiceEnabled = true;
+      updateVoiceUI();
+      try{
+        state.recognition.start();
+        showToast("语音控制已开启，可以说：视频通话、放大字体、启动摄像头");
+      }catch(e){
+        showToast("语音控制已在监听");
+      }
+    }
+
+    function stopVoiceControl(){
+      state.voiceEnabled = false;
+      updateVoiceUI();
+      try{ state.recognition?.stop(); }catch(e){}
+      showToast("语音控制已关闭");
+    }
+
+    function toggleVoiceControl(){
+      state.voiceEnabled ? stopVoiceControl() : startVoiceControl();
+    }
+
+    async function handleVoiceCommand(rawText){
+      const text = rawText.replace(/[，。！？\s]/g, "");
+      if(!text) return;
+      showToast("语音：" + rawText);
+
+      if(text.includes("启动摄像头") || text.includes("打开摄像头") || text.includes("开始识别") || text.includes("打开Camera")){
+        await startCamera();
+      }else if(text.includes("停止") || text.includes("暂停识别") || text.includes("关闭摄像头")){
+        await stopBackend();
+      }else if(text.includes("开启面控") || text.includes("打开面控") || text.includes("面控指针")){
+        if(!state.faceControlEnabled) await toggleFaceControl();
+      }else if(text.includes("关闭面控")){
+        if(state.faceControlEnabled) await toggleFaceControl();
+      }else if(text.includes("打开鼠标") || text.includes("系统鼠标")){
+        if(!state.realMouseEnabled) await toggleRealMouse();
+      }else if(text.includes("关闭鼠标")){
+        if(state.realMouseEnabled) await toggleRealMouse();
+      }else if(text.includes("特大字号") || text.includes("超大字号")){
+        applyFontSize("xlarge");
+      }else if(text.includes("大字号") || text.includes("放大字体") || text.includes("字体放大")){
+        applyFontSize("large");
+      }else if(text.includes("标准字号") || text.includes("恢复字体") || text.includes("默认字号")){
+        applyFontSize("normal");
+      }else if(text.includes("快一点") || text.includes("更快") || text.includes("提高速度")){
+        selectSpeed(Math.min(4, Number(state.speed || 2) + 1));
+      }else if(text.includes("慢一点") || text.includes("更慢") || text.includes("降低速度")){
+        selectSpeed(Math.max(1, Number(state.speed || 2) - 1));
+      }else if(text.includes("视频通话") || text.includes("打电话")){
+        runAction("call");
+      }else if(text.includes("问诊") || text.includes("医生")){
+        runAction("consult");
+      }else if(text.includes("新闻")){
+        runAction("news");
+      }else if(text.includes("听书") || text.includes("故事")){
+        runAction("audio");
+      }else if(text.includes("帮助") || text.includes("求助")){
+        runAction("help");
+      }else if(text.includes("首页") || text.includes("返回主页")){
+        go("elder");
+      }else if(text.includes("训练记录") || text.includes("记录")){
+        go("record");
+      }else if(text.includes("设备")){
+        go("setup");
+      }else if(text.includes("后台")){
+        go("admin");
+      }else if(text.includes("确认") || text.includes("点击")){
+        faceClick("click");
+      }else if(text.includes("双击")){
+        faceClick("double");
+      }else if(text.includes("向下") || text.includes("下滑") || text.includes("往下")){
+        document.querySelector(".page.show")?.scrollBy({ top: 360, behavior: "smooth" });
+      }else if(text.includes("向上") || text.includes("上滑") || text.includes("往上")){
+        document.querySelector(".page.show")?.scrollBy({ top: -360, behavior: "smooth" });
+      }else{
+        showToast("未识别指令，可说：视频通话、看新闻、启动摄像头、放大字体");
+      }
+    }
+
+    function go(id){
+      document.querySelectorAll(".page").forEach(page => page.classList.remove("show"));
+      const target = $(id);
+      if(target) target.classList.add("show");
+      document.querySelectorAll("[data-page]").forEach(btn => btn.classList.toggle("active", btn.dataset.page === id));
+      if(id === "device") renderDevices();
+      if(state.status) updateCameraFeeds(state.status);
+    }
+
+    async function postJSON(url, body){
+      const response = await fetch(url, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body:JSON.stringify(body || {})
+      });
+      return response.json();
+    }
+
+    async function syncControl(){
+      const status = await postJSON("/api/control", {
+        controlEnabled: state.faceControlEnabled,
+        realMouseEnabled: state.realMouseEnabled,
+        doubleClickEnabled: state.doubleClickEnabled,
+        scrollEnabled: state.scrollEnabled,
+        clickEnabled: true
+      });
+      state.status = status;
+      updateControlButtons(status);
+      return status;
+    }
+
+    async function toggleFaceControl(){
+      const enabling = !state.faceControlEnabled;
+      state.faceControlEnabled = enabling;
+      if(!state.faceControlEnabled) state.realMouseEnabled = false;
+      const status = await syncControl();
+      if(enabling){
+        state.lastBlinkCount = status.blinkCount || 0;
+        state.lastDoubleClickCount = status.doubleClickCount || 0;
+        state.cursorX = window.innerWidth * 0.55;
+        state.cursorY = window.innerHeight * 0.50;
+        state.cursorVX = 0;
+        state.cursorVY = 0;
+      }
+      updateFaceCursor(status);
+      showToast(state.faceControlEnabled ? "面控指针已开启：头部移动光标，眨眼点击" : "面控指针已关闭");
+    }
+
+    async function toggleRealMouse(){
+      if(!state.faceControlEnabled) state.faceControlEnabled = true;
+      state.realMouseEnabled = !state.realMouseEnabled;
+      await syncControl();
+      showToast(state.realMouseEnabled ? "系统鼠标控制已开启，请保持头部稳定" : "系统鼠标控制已关闭，保留网页指针演示");
+    }
+
+    async function toggleDoubleClick(){
+      state.doubleClickEnabled = !state.doubleClickEnabled;
+      await syncControl();
+      showToast("双眨眼双击 " + (state.doubleClickEnabled ? "已开启" : "已关闭"));
+    }
+
+    async function toggleScrollControl(){
+      state.scrollEnabled = !state.scrollEnabled;
+      await syncControl();
+      showToast("面控滚轮 " + (state.scrollEnabled ? "已开启" : "已关闭"));
+    }
+
+    async function startDemo(){
+      await postJSON("/api/start", { mode:"demo" });
+      showToast("Demo 模式已启动");
+      await poll();
+    }
+
+    async function startCamera(){
+      if(state.staticDemo){
+        showToast("在线静态演示不支持摄像头识别，请在本机运行 web_app.py");
+        return;
+      }
+      try{
+        const check = await fetch("/api/camera-check").then(r => r.json());
+        if(!check.ready){
+          showToast("Camera 依赖未就绪：" + check.missing.join("、"));
+        }
+      }catch(e){}
+      const result = await postJSON("/api/start", { mode:"camera" });
+      showToast(result.mode === "camera" ? "Camera 模式已启动" : (result.cameraError || "已切换到 Demo 模式"));
+      await poll();
+    }
+
+    async function stopBackend(){
+      await postJSON("/api/stop", {});
+      showToast("识别服务已暂停");
+      await poll();
+    }
+
+    function runAction(name){
+      const info = actionInfo[name];
+      if(!info) return;
+      if(info.page){
+        state.callActive = true;
+        updateCallControls();
+        go(info.page);
+        showToast(info.title + "已打开");
+        return;
+      }
+      openModal(info.title, info.body);
+    }
+
+    function selectConfirm(action){
+      state.selectedConfirm = action;
+      const label = actionInfo[action]?.title || "视频通话";
+      setText("confirmTarget", label);
+      document.querySelectorAll("[data-confirm]").forEach(card => card.classList.toggle("selected", card.dataset.confirm === action));
+      setText("confirmStatus", "已选择“" + label + "”，等待眨眼确认。");
+    }
+
+    function confirmBlink(){
+      setText("confirmStatus", "眨眼已确认，正在打开“" + (actionInfo[state.selectedConfirm]?.title || "功能") + "”。");
+      state.progressBonus = Math.min(18, state.progressBonus + 6);
+      setTimeout(() => runAction(state.selectedConfirm), 360);
+    }
+
+    function selectSpeed(value){
+      state.speed = clamp(Number(value), 1, 4);
+      localStorage.setItem("silverFacePointerSpeed", String(state.speed));
+      document.querySelectorAll(".speed-card").forEach(card => card.classList.toggle("selected", Number(card.dataset.speed) === state.speed));
+      setText("speedPill", "速度 " + state.speed);
+      setText("speedDownBtn", "速度 -");
+      setText("speedUpBtn", "速度 +");
+      showToast("指针速度已设置为 " + state.speed);
+    }
+
+    function updateCallControls(){
+      setText("callPerson", state.callPerson);
+      setText("callNameTag", state.callPerson);
+      setText("callState", state.callActive ? "通话中" : "已挂断");
+      setText("toggleCameraBtn", "摄像头 " + (state.cameraOn ? "开" : "关"));
+      setText("toggleMicBtn", "麦克风 " + (state.micOn ? "开" : "关"));
+      setText("toggleVolumeBtn", "音量 " + state.volume + "%");
+      $("toggleCameraBtn").classList.toggle("active", state.cameraOn);
+      $("toggleMicBtn").classList.toggle("active", state.micOn);
+      $("toggleVolumeBtn").classList.toggle("active", state.volume > 0);
+    }
+
+    function updateControlButtons(status = state.status || {}){
+      state.faceControlEnabled = Boolean(status.controlEnabled ?? state.faceControlEnabled);
+      state.realMouseEnabled = Boolean(status.realMouseEnabled ?? state.realMouseEnabled);
+      state.doubleClickEnabled = Boolean(status.doubleClickEnabled ?? state.doubleClickEnabled);
+      state.scrollEnabled = Boolean(status.scrollEnabled ?? state.scrollEnabled);
+      $("faceControlBtn").classList.toggle("on", state.faceControlEnabled);
+      $("realMouseBtn").classList.toggle("on", state.realMouseEnabled);
+      $("doubleClickBtn").classList.toggle("on", state.doubleClickEnabled);
+      $("scrollControlBtn").classList.toggle("on", state.scrollEnabled);
+      setText("faceControlBtn", state.faceControlEnabled ? "面控 ON" : "面控指针");
+      setText("realMouseBtn", state.realMouseEnabled ? "鼠标 ON" : "系统鼠标");
+      setText("doubleClickBtn", "双击 " + (state.doubleClickEnabled ? "ON" : "OFF"));
+      setText("scrollControlBtn", "滚轮 " + (state.scrollEnabled ? "ON" : "OFF"));
+      setText("controlPill", "面控 " + (state.faceControlEnabled ? "ON" : "OFF"));
+      setText("actionPill", "动作 " + (status.lastAction || "idle"));
+    }
+
+    function clamp(value, min, max){ return Math.max(min, Math.min(max, value)); }
+
+    function pulseCursor(){
+      const cursor = $("faceCursor");
+      cursor.classList.add("click");
+      clearTimeout(pulseCursor.timer);
+      pulseCursor.timer = setTimeout(() => cursor.classList.remove("click"), 160);
+    }
+
+    function cursorBounds(){
+      const frame = document.querySelector(".app-frame")?.getBoundingClientRect();
+      return {
+        minX: frame ? frame.left + 18 : 18,
+        maxX: frame ? frame.right - 18 : window.innerWidth - 18,
+        minY: frame ? frame.top + 18 : 18,
+        maxY: frame ? frame.bottom - 18 : window.innerHeight - 18
+      };
+    }
+
+    function startCursorLoop(){
+      function step(ts){
+        const cursor = $("faceCursor");
+        const dt = state.cursorLastTs ? Math.min(0.05, (ts - state.cursorLastTs) / 1000) : 0.016;
+        state.cursorLastTs = ts;
+
+        if(state.cursorVisible){
+          const bounds = cursorBounds();
+          state.cursorX = clamp(state.cursorX + state.cursorVX * dt, bounds.minX, bounds.maxX);
+          state.cursorY = clamp(state.cursorY + state.cursorVY * dt, bounds.minY, bounds.maxY);
+          cursor.style.left = state.cursorX + "px";
+          cursor.style.top = state.cursorY + "px";
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function faceClick(kind = "click"){
+      const target = document.elementFromPoint(state.cursorX, state.cursorY);
+      const clickable = target?.closest?.("button,a,[data-page],[data-action],[data-confirm],.tile,.check");
+      if(!clickable){
+        showToast("面控指针未指向可点击内容");
+        return;
+      }
+      pulseCursor();
+      clickable.click();
+      if(kind === "double"){
+        setTimeout(() => clickable.click(), 90);
+        showToast("双眨眼：双击 " + (clickable.textContent || "").trim().slice(0, 10));
+      }else{
+        showToast("眨眼：点击 " + (clickable.textContent || "").trim().slice(0, 10));
+      }
+    }
+
+    function virtualScroll(status){
+      if(!state.faceControlEnabled || !state.scrollEnabled || !status.faceDetected) return;
+      const now = Date.now();
+      if(now - state.lastVirtualScroll < 800) return;
+      const direction = status.gazeDirection;
+      if(direction !== "up" && direction !== "down") return;
+      const amount = direction === "up" ? -260 : 260;
+      const activePage = document.querySelector(".page.show");
+      (activePage || document.scrollingElement).scrollBy({ top: amount, behavior: "smooth" });
+      state.lastVirtualScroll = now;
+      showToast(direction === "up" ? "面控滚轮：向上" : "面控滚轮：向下");
+    }
+
+    function updateFaceCursor(status){
+      const cursor = $("faceCursor");
+      const visible = Boolean(status.controlEnabled && !status.realMouseEnabled && status.mode === "camera" && status.faceDetected);
+      state.cursorVisible = visible;
+      cursor.classList.toggle("on", visible);
+      if(!visible){
+        state.cursorVX *= 0.65;
+        state.cursorVY *= 0.65;
+        return;
+      }
+
+      const speedMap = { 1: 12, 2: 22, 3: 36, 4: 54 };
+      const pixelSpeed = speedMap[Number(state.speed)] || speedMap[1];
+      const nextVX = Number(status.cursorDx || 0) * pixelSpeed;
+      const nextVY = Number(status.cursorDy || 0) * pixelSpeed;
+      state.cursorVX = state.cursorVX * 0.55 + nextVX * 0.45;
+      state.cursorVY = state.cursorVY * 0.55 + nextVY * 0.45;
+
+      const doubleIncreased = status.doubleClickCount > state.lastDoubleClickCount;
+      if(doubleIncreased){
+        state.lastDoubleClickCount = status.doubleClickCount;
+        state.lastBlinkCount = status.blinkCount;
+        if(state.doubleClickEnabled) faceClick("double");
+      }else if(status.blinkCount > state.lastBlinkCount){
+        state.lastBlinkCount = status.blinkCount;
+        faceClick("click");
+      }
+      virtualScroll(status);
+    }
+
+    function renderDevices(){
+      const tbody = document.querySelector("#deviceTable tbody");
+      tbody.innerHTML = state.deviceRows.map((device, index) => {
+        const cls = device.status === "正常" ? "status-normal" : device.status === "离线" ? "status-off" : "status-warn";
+        return `<tr>
+          <td>${device.id}</td><td>${device.location}</td><td>${device.user}</td>
+          <td class="${cls}">${device.status}</td><td>${device.version}</td>
+          <td><button class="mini-btn" data-device-index="${index}">查看</button></td>
+        </tr>`;
+      }).join("");
+      tbody.querySelectorAll("[data-device-index]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = state.deviceRows[Number(btn.dataset.deviceIndex)];
+          openModal("设备 " + item.id, `${item.location}｜绑定用户：${item.user}｜状态：${item.status}`);
+        });
+      });
+    }
+
+    async function loadDevices(){
+      try{
+        state.deviceRows = await fetch("/api/devices").then(r => r.json());
+        renderDevices();
+      }catch(e){
+        state.deviceRows = [
+          { id:"A-01", location:"一楼活动室", user:"王爷爷", status:"正常", version:"V2.2" }
+        ];
+        renderDevices();
+      }
+    }
+
+    function updateCameraFeeds(status){
+      const live = status.mode === "camera" && status.cameraFrameAvailable && state.cameraOn;
+      const feeds = ["setupFeed","alignFeed","callFeed"];
+      const activeFeed = document.querySelector(".page.show .camera-feed");
+      ["setupPreview","alignPreview","callPreview"].forEach(id => {
+        const preview = $(id);
+        const shouldShow = live && activeFeed && preview && preview.contains(activeFeed);
+        preview?.classList.toggle("camera-live", Boolean(shouldShow));
+      });
+      feeds.forEach(id => {
+        const img = $(id);
+        if(!img) return;
+        const isActive = live && img === activeFeed;
+        if(isActive && img.dataset.streaming !== "1"){
+          img.src = "/api/camera-stream.mjpg";
+          img.dataset.streaming = "1";
+        }else if(!isActive && img.dataset.streaming === "1"){
+          img.removeAttribute("src");
+          img.dataset.streaming = "0";
+        }
+      });
+    }
+
+    async function updateCameraCheck(){
+      try{
+        const check = await fetch("/api/camera-check").then(r => r.json());
+        setText("cameraCheck", check.ready ? "可启动" : "缺少 " + check.missing.join("、"));
+        setText("modelCheck", check.modelPath ? "已找到" : "未找到");
+      }catch(e){
+        setText("cameraCheck", "检测失败");
+        setText("modelCheck", "未知");
+      }
+    }
+
+    async function poll(){
+      try{
+        const status = await fetch("/api/status").then(r => r.json());
+        state.status = status;
+        $("apiDot").className = "dot ok";
+        setText("apiText", "后端已连接：" + status.mode);
+        setText("modePill", "模式 " + status.mode);
+        setText("facePill", "人脸 " + (status.faceDetected ? "已检测" : "未检测"));
+        setText("blinkPill", "眨眼 " + status.blinkCount);
+        updateControlButtons(status);
+        setText("coverFace", status.faceDetected ? "已识别面部" : "未检测到人脸");
+        $("coverFace").className = "status-chip " + (status.faceDetected ? "" : "err");
+        setText("coverControl", status.running ? "可控制" : "已暂停");
+        $("coverControl").className = "status-chip " + (status.running ? "" : "warn");
+        setText("backendCheck", "已连接");
+        setText("cameraHint", status.cameraError || status.message);
+        setText("faceStatus", status.faceDetected ? "已检测" : "未检测");
+        setText("poseStatus", `${status.pitch} / ${status.yaw} / ${status.roll}`);
+        setText("mouthStatus", status.mouthShape);
+        setText("pitchText", status.pitch);
+        setText("blinkText", status.blinkCount);
+        setText("mouthText", status.mouthShape);
+        setText("functionBlink", status.blinkCount + " 次");
+        setText("functionMouth", status.mouthShape);
+        setText("elderStatusText", `当前系统：${status.systemActive ? "ACTIVE 已激活" : "PAUSED 暂停"}，识别率 ${status.recognitionRate}%`);
+        setText("todayFace", status.faceDetected ? "已检测" : "未检测");
+        setText("todayBlink", status.blinkCount + " 次");
+        setText("todayMinutes", status.trainingMinutes + " 分钟");
+        setText("todayRate", status.recognitionRate + "%");
+        setText("callFaceStatus", status.faceDetected ? "正常" : "未检测");
+        setText("callSystemStatus", status.systemActive ? "ACTIVE" : "PAUSED");
+        setText("adminMinutes", status.trainingMinutes + "m");
+        setText("adminRate", status.recognitionRate + "%");
+        setText("adminRunStatus", status.running ? "稳定" : "暂停");
+        setText("recordMinutes", status.trainingMinutes + "分钟");
+        setText("recordClicks", status.successClicks + "次");
+        setText("recordFalse", status.falseTouches + "次");
+        setText("recordFail", status.failedDetections + "次");
+        setText("reportDonut", status.recognitionRate + "%");
+        const progress = Math.max(18, Math.min(100, Math.round(status.recognitionRate - 50 + state.progressBonus)));
+        $("progressBar").style.width = progress + "%";
+        setText("progressText", progress + "%");
+        updateCameraFeeds(status);
+        updateFaceCursor(status);
+      }catch(e){
+        state.staticDemo = true;
+        const status = staticStatus();
+        state.status = status;
+        $("apiDot").className = "dot ok";
+        setText("apiText", "在线静态演示");
+        setText("modePill", "模式 online demo");
+        setText("facePill", "人脸 本机版可用");
+        setText("blinkPill", "眨眼 本机版可用");
+        updateControlButtons(status);
+        setText("coverFace", "在线演示模式");
+        setText("coverControl", "可体验页面");
+        setText("backendCheck", "在线演示");
+        setText("cameraHint", status.message);
+        if(!state.staticNoticeShown){
+          state.staticNoticeShown = true;
+          showToast("后端未连接，已切换为在线静态演示");
+        }
+      }
+    }
+
+    document.querySelectorAll("[data-page]").forEach(el => el.addEventListener("click", () => go(el.dataset.page)));
+    document.querySelectorAll("[data-action]").forEach(el => el.addEventListener("click", () => runAction(el.dataset.action)));
+    document.querySelectorAll("[data-confirm]").forEach(el => el.addEventListener("click", () => selectConfirm(el.dataset.confirm)));
+    document.querySelectorAll("[data-speed]").forEach(el => el.addEventListener("click", () => selectSpeed(el.dataset.speed)));
+    document.querySelectorAll("[data-train]").forEach(el => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll(".train-card").forEach(card => card.classList.remove("selected"));
+        el.classList.add("selected");
+        state.progressBonus = Math.min(18, state.progressBonus + 4);
+        showToast("动作练习已记录");
+      });
+    });
+    document.querySelectorAll(".setting-toggle").forEach(el => {
+      el.addEventListener("click", () => {
+        const value = el.querySelector("b");
+        value.textContent = value.textContent === "开启" ? "关闭" : value.textContent === "关闭" ? "开启" : value.textContent === "中等" ? "稍慢" : "中等";
+        showToast(el.dataset.setting + "已更新");
+      });
+    });
+    document.querySelectorAll("[data-contact]").forEach(el => {
+      el.addEventListener("click", () => {
+        state.callPerson = el.dataset.contact;
+        state.callActive = true;
+        updateCallControls();
+        showToast("正在呼叫 " + state.callPerson);
+      });
+    });
+    $("demoBtn").addEventListener("click", startDemo);
+    $("cameraBtn").addEventListener("click", startCamera);
+    $("setupCameraBtn").addEventListener("click", startCamera);
+    $("stopBtn").addEventListener("click", stopBackend);
+    $("faceControlBtn").addEventListener("click", toggleFaceControl);
+    $("realMouseBtn").addEventListener("click", toggleRealMouse);
+    $("doubleClickBtn").addEventListener("click", toggleDoubleClick);
+    $("scrollControlBtn").addEventListener("click", toggleScrollControl);
+    $("voiceBtn").addEventListener("click", toggleVoiceControl);
+    $("fontNormalBtn").addEventListener("click", () => applyFontSize("normal"));
+    $("fontLargeBtn").addEventListener("click", () => applyFontSize("large"));
+    $("fontXLBtn").addEventListener("click", () => applyFontSize("xlarge"));
+    $("speedDownBtn").addEventListener("click", () => selectSpeed(Number(state.speed) - 1));
+    $("speedUpBtn").addEventListener("click", () => selectSpeed(Number(state.speed) + 1));
+    $("speedResetBtn").addEventListener("click", () => selectSpeed(1));
+    $("confirmBlinkBtn").addEventListener("click", confirmBlink);
+    $("toggleCameraBtn").addEventListener("click", () => { state.cameraOn = !state.cameraOn; updateCallControls(); poll(); });
+    $("toggleMicBtn").addEventListener("click", () => { state.micOn = !state.micOn; updateCallControls(); });
+    $("toggleVolumeBtn").addEventListener("click", () => { state.volume = state.volume === 70 ? 35 : state.volume === 35 ? 0 : 70; updateCallControls(); });
+    $("hangupBtn").addEventListener("click", () => { state.callActive = false; updateCallControls(); showToast("通话已挂断"); });
+    $("chatBtn").addEventListener("click", () => openModal("聊天", "已打开文字聊天面板，可由护理员代输入消息。"));
+    $("addDeviceBtn").addEventListener("click", () => {
+      const next = state.deviceRows.length + 1;
+      state.deviceRows.push({ id:"C-" + String(next).padStart(2,"0"), location:"新增训练点", user:"未绑定", status:"正常", version:"V2.2" });
+      renderDevices();
+      showToast("新设备已添加");
+    });
+    $("exportReportBtn").addEventListener("click", () => openModal("导出月报", "浏览器打印窗口即将打开，可选择“另存为 PDF”。", [
+      { label:"取消", kind:"secondary", fn:closeModal },
+      { label:"打开打印", fn:() => { closeModal(); window.print(); } }
+    ]));
+    $("modal").addEventListener("click", event => { if(event.target.id === "modal") closeModal(); });
+
+    applyFontSize(state.fontSize, true);
+    selectSpeed(state.speed);
+    updateVoiceUI();
+    updateCallControls();
+    updateControlButtons();
+    startCursorLoop();
+    loadDevices();
+    updateCameraCheck();
+    poll();
+    setInterval(poll, 120);
+    setInterval(updateCameraCheck, 5000);
+  </script>
+</body>
+</html>

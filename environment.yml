@@ -1,0 +1,13 @@
+name: GC
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - numpy>=1.24,<2.0
+  - opencv
+  - dlib
+  - pyautogui
+  - pyinstaller
+  - flask
+  - pip

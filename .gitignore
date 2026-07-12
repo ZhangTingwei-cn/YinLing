@@ -1,0 +1,19 @@
+# Python environments and generated files
+.venv/
+.venv1/
+__pycache__/
+*.py[cod]
+
+# Local IDE settings
+.idea/
+
+# PyInstaller output
+build/
+dist/
+*.spec
+
+# Large local AI model; downloaded separately for the local application
+shape_predictor_68_face_landmarks.dat
+
+# Generated document previews
+manual_render/
