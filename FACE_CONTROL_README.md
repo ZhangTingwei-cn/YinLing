@@ -17,6 +17,14 @@ python face_control.py --demo-safe
 
 ## Web UI
 
+The web application now uses MediaPipe as its default local face-landmark
+engine. It does not need the dlib 68-point `.dat` model file:
+
+```powershell
+python -m pip install -r requirements.txt
+python web_app.py --open
+```
+
 Start the local web version:
 
 ```powershell
@@ -44,9 +52,13 @@ The page in `frontend/index.html` calls the Python backend APIs:
 - `/api/camera-frame.jpg`
 - `/api/camera-stream.mjpg`
 
-Click `Camera` in the web page to start the local OpenCV/dlib recognition
+Click `开始识别` in the web page to start the local OpenCV/MediaPipe recognition
 stream. Web mode is display-first and will not move or click the mouse. The
 web camera view uses a clean overlay and MJPEG streaming for smoother display.
+
+The primary workflow is: start recognition, calibrate head position, practice
+blink actions, then enter the elder-friendly home screen. To use the legacy
+dlib engine for comparison, run `python web_app.py --engine dlib --open`.
 
 The web UI also includes a face-control demonstration layer:
 
@@ -65,6 +77,9 @@ The web UI also includes a face-control demonstration layer:
   during normal demos unless you are deliberately testing system-level control.
 
 ## Required model file
+
+This section only applies to the legacy `face_control.py` program or the
+optional `--engine dlib` mode. The default web application does not require it.
 
 Download and unzip:
 

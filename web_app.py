@@ -6,6 +6,7 @@ from pathlib import Path
 from flask import Flask, Response, jsonify, request, send_from_directory
 
 import face_control
+import mediapipe_control
 
 
 ROOT = Path(__file__).resolve().parent
@@ -22,8 +23,9 @@ def display_angle(value: float) -> float:
 
 
 class WebFaceService:
-    def __init__(self, camera_index: int = 0):
+    def __init__(self, camera_index: int = 0, engine: str = "mediapipe"):
         self.camera_index = camera_index
+        self.engine = engine
         self.mode = "demo"
         self.running = False
         self.camera_error = ""
@@ -43,13 +45,21 @@ class WebFaceService:
         self.double_click_enabled = True
         self.scroll_enabled = True
 
+    def _backend(self):
+        return mediapipe_control if self.engine == "mediapipe" else face_control
+
     def check_ready(self):
-        missing = face_control.find_missing_dependencies()
+        backend = self._backend()
+        missing = backend.find_missing_dependencies()
         model_path = face_control.resource_path(face_control.MODEL_FILE)
+        needs_dlib_model = self.engine == "dlib"
+        if needs_dlib_model and not model_path.exists():
+            missing.append(face_control.MODEL_FILE)
         return {
-            "ready": not missing and model_path.exists(),
+            "ready": not missing and (not needs_dlib_model or model_path.exists()),
             "missing": missing,
-            "modelPath": str(model_path) if model_path.exists() else "",
+            "engine": self.engine,
+            "modelPath": str(model_path) if needs_dlib_model and model_path.exists() else "",
         }
 
     def start_demo(self):
@@ -77,7 +87,19 @@ class WebFaceService:
         import cv2
 
         args = argparse.Namespace(camera=self.camera_index, demo_safe=True, clean_overlay=True)
-        controller = face_control.FaceController(args)
+        try:
+            controller = (
+                mediapipe_control.MediaPipeFaceController(args)
+                if self.engine == "mediapipe"
+                else face_control.FaceController(args)
+            )
+        except Exception as exc:
+            with self.lock:
+                self.mode = "demo"
+                self.running = False
+                self.camera_error = f"无法启动 {self.engine} 识别引擎：{exc}"
+                self.message = self.camera_error
+            return self.status()
         controller.config.detection_scale = 0.42
         controller.config.target_fps = self.stream_fps
         controller.config.head_dead_zone = 0.85
@@ -129,6 +151,13 @@ class WebFaceService:
             except Exception:
                 pass
         self.capture = None
+        controller = self.controller
+        self.controller = None
+        if controller is not None and hasattr(controller, "close"):
+            try:
+                controller.close()
+            except Exception:
+                pass
         with self.lock:
             self.running = False
             self.last_jpeg = None
@@ -185,6 +214,7 @@ class WebFaceService:
 
             return {
                 "mode": self.mode,
+                "engine": self.engine,
                 "running": self.running,
                 "systemActive": self.control_enabled,
                 "controlEnabled": self.control_enabled,
@@ -212,10 +242,16 @@ class WebFaceService:
                 "successClicks": blink_count,
                 "falseTouches": 0,
                 "failedDetections": failed,
+                "calibrationState": (
+                    "已校准" if controller and controller.base_pitch is not None else "待校准"
+                ),
             }
 
     def configure_control(self, data):
         with self.lock:
+            requested_engine = data.get("engine")
+            if requested_engine in ("mediapipe", "dlib") and not self.running:
+                self.engine = requested_engine
             if "controlEnabled" in data:
                 self.control_enabled = bool(data["controlEnabled"])
             if "realMouseEnabled" in data:
@@ -229,6 +265,23 @@ class WebFaceService:
             if not self.control_enabled:
                 self.real_mouse_enabled = False
             self.message = "面控已开启" if self.control_enabled else "面控已关闭"
+        return self.status()
+
+    def recenter(self):
+        controller = self.controller
+        if controller is None:
+            return self.status()
+        with self.lock:
+            if hasattr(controller, "recenter_next_face"):
+                controller.recenter_next_face()
+            else:
+                controller.base_pitch = None
+                controller.base_yaw = None
+                controller.base_roll = None
+                controller.smooth_dx = 0.0
+                controller.smooth_dy = 0.0
+                controller.status_message = "Calibrating"
+            self.message = "请正视摄像头，正在校准"
         return self.status()
 
     def latest_frame(self):
@@ -310,6 +363,11 @@ def api_control():
     return jsonify(service.configure_control(data))
 
 
+@app.post("/api/recenter")
+def api_recenter():
+    return jsonify(service.recenter())
+
+
 @app.get("/api/camera-frame.jpg")
 def api_camera_frame():
     frame = service.latest_frame()
@@ -343,6 +401,7 @@ def parse_args():
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=7860)
     parser.add_argument("--camera", type=int, default=0)
+    parser.add_argument("--engine", choices=("mediapipe", "dlib"), default="mediapipe")
     parser.add_argument("--open", action="store_true", help="open browser automatically")
     return parser.parse_args()
 
@@ -350,6 +409,7 @@ def parse_args():
 def main():
     args = parse_args()
     service.camera_index = args.camera
+    service.engine = args.engine
     if not INDEX_FILE.exists():
         raise SystemExit(f"Missing frontend file: {INDEX_FILE}")
 

@@ -186,6 +186,39 @@
       border-bottom:1px solid rgba(225,232,238,.9);
       background:rgba(255,255,255,.7);
     }
+    .workflow-strip{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:10px;
+      padding:14px 24px;
+      border-bottom:1px solid var(--line);
+      background:#fbfefc;
+    }
+    .workflow-step{
+      min-height:58px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      padding:10px 12px;
+      background:#fff;
+      color:#354052;
+      text-align:left;
+      font-weight:900;
+    }
+    .workflow-step:hover{border-color:var(--green);background:#effaf4;color:var(--deep)}
+    .workflow-step b{
+      width:28px;
+      height:28px;
+      flex:0 0 28px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:var(--deep);
+      color:#fff;
+    }
+    .workflow-step span{display:block;color:var(--muted);font-size:12px;font-weight:700}
     .topbar .spacer{margin-left:auto;flex:1 1 auto}
     .pill{
       min-height:32px;
@@ -628,7 +661,7 @@
     @media (max-width:1100px){
       .shell{grid-template-columns:1fr}
       .nav{position:relative;height:auto}
-      .hero-page,.grid-2,.grid-3,.grid-4,.layout-app,.step-shell,.camera-card,.video-layout,.confirm-box{grid-template-columns:1fr}
+      .hero-page,.grid-2,.grid-3,.grid-4,.layout-app,.step-shell,.camera-card,.video-layout,.confirm-box,.workflow-strip{grid-template-columns:1fr}
       .rail{min-height:auto;flex-direction:row;overflow:auto;justify-content:flex-start}
       .rail button{flex:0 0 auto}
       .page{padding:20px}
@@ -853,7 +886,7 @@
     .modal-card{width:min(640px,calc(100vw - 36px));padding:clamp(26px,2.2vw,42px)}
     .toast{font-size:clamp(17px,1vw,20px);padding:18px 22px}
 
-    @media (max-width:1280px){
+    @media (max-width:980px){
       body{overflow:auto}
       .shell{
         height:auto;
@@ -893,6 +926,14 @@
       .nav button,.btn,.tag,.controls button,.contact{min-height:58px}
       .camera-preview,.video-stage{height:320px}
       table{display:block;overflow:auto;white-space:nowrap}
+      .nav{padding:14px}
+      .nav h3{margin:14px 0 8px}
+      .primary-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      .nav button{min-height:54px;padding:10px;font-size:16px}
+      .nav-divider{margin:12px 0}
+      .service-box{margin-top:12px;padding:12px}
+      .service-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+      .mini-btn,.control-actions .mini-btn{min-height:46px;font-size:14px}
     }
 
     body[data-font-size="large"] h1{font-size:clamp(42px,2.7vw,58px)}
@@ -954,11 +995,9 @@
       <h3>常用入口</h3>
       <div class="primary-nav">
         <button class="active" data-page="elder">老人首页</button>
-        <button data-page="setup">启动设备</button>
-        <button data-page="faceControl">面控操作</button>
-        <button data-page="functions">功能选择</button>
-        <button data-page="call">视频通话</button>
-        <button data-page="record">训练记录</button>
+        <button data-page="setup">开始识别</button>
+        <button data-page="faceControl">面控训练</button>
+        <button data-page="functions">常用功能</button>
       </div>
       <div class="nav-divider"></div>
       <details class="more-nav">
@@ -982,9 +1021,9 @@
       <div class="service-box">
         <div class="service-line"><span id="apiDot" class="dot"></span><span id="apiText">正在连接后端...</span></div>
         <div class="service-actions">
-          <button class="mini-btn primary" id="demoBtn">Demo</button>
-          <button class="mini-btn warn" id="cameraBtn">Camera</button>
-          <button class="mini-btn" id="stopBtn">Stop</button>
+          <button class="mini-btn primary" id="demoBtn">演示</button>
+          <button class="mini-btn warn" id="cameraBtn">开始识别</button>
+          <button class="mini-btn" id="stopBtn">停止</button>
         </div>
         <div class="control-actions">
           <button class="mini-btn" id="faceControlBtn">面控指针</button>
@@ -1003,6 +1042,7 @@
     <main class="app-frame">
       <div class="topbar">
         <span class="pill" id="modePill">模式 demo</span>
+        <span class="pill" id="enginePill">引擎 --</span>
         <span class="pill" id="facePill">人脸 --</span>
         <span class="pill" id="blinkPill">眨眼 0</span>
         <span class="pill" id="controlPill">面控 OFF</span>
@@ -1012,6 +1052,12 @@
         <span class="spacer"></span>
         <span class="pill">王爷爷</span>
         <span class="pill">多云 23°C</span>
+      </div>
+      <div class="workflow-strip" aria-label="面控使用流程">
+        <button class="workflow-step" data-page="setup"><b>1</b><div>开始识别<span>连接摄像头</span></div></button>
+        <button class="workflow-step" data-page="align"><b>2</b><div>校准头部<span>正视摄像头</span></div></button>
+        <button class="workflow-step" data-page="train"><b>3</b><div>眨眼练习<span>确认点击动作</span></div></button>
+        <button class="workflow-step" data-page="elder"><b>4</b><div>开始使用<span>控制常用功能</span></div></button>
       </div>
 
       <section id="cover" class="page">
@@ -1104,14 +1150,14 @@
             </div>
             <div>
               <h1>欢迎使用银龄智面</h1>
-              <p>点击 Camera 后，系统会检查 opencv、numpy、dlib、模型文件和摄像头权限。</p>
+              <p>点击“开始识别”后，系统会检查摄像头和本地 MediaPipe 面部识别引擎。</p>
               <div class="check-list">
                 <div class="check"><span>后端服务</span><b id="backendCheck">连接中</b></div>
                 <div class="check"><span>摄像头模式</span><b id="cameraCheck">待检测</b></div>
-                <div class="check"><span>模型文件</span><b id="modelCheck">待检测</b></div>
+                <div class="check"><span>识别引擎</span><b id="modelCheck">待检测</b></div>
               </div>
               <div class="actions" style="margin-top:18px">
-                <button class="btn orange" id="setupCameraBtn">启动 Camera</button>
+                <button class="btn orange" id="setupCameraBtn">开始识别</button>
                 <button class="btn" data-page="align">下一步</button>
               </div>
             </div>
@@ -1139,9 +1185,11 @@
                 <div class="check"><span>识别状态</span><b id="faceStatus">正在读取</b></div>
                 <div class="check"><span>Pitch / Yaw / Roll</span><b id="poseStatus">0 / 0 / 0</b></div>
                 <div class="check"><span>口型</span><b id="mouthStatus">closed</b></div>
+                <div class="check"><span>校准状态</span><b id="calibrationStatus">待校准</b></div>
               </div>
               <div class="actions" style="margin-top:18px">
                 <button class="btn secondary" data-page="setup">返回</button>
+                <button class="btn orange" id="calibrationBtn">开始校准</button>
                 <button class="btn" data-page="train">继续</button>
               </div>
             </div>
@@ -1576,6 +1624,7 @@
     function staticStatus(){
       return {
         mode: "online demo",
+        engine: "online demo",
         running: true,
         systemActive: state.faceControlEnabled,
         controlEnabled: state.faceControlEnabled,
@@ -1602,7 +1651,8 @@
         trainingMinutes: 0,
         successClicks: 0,
         falseTouches: 0,
-        failedDetections: 0
+        failedDetections: 0,
+        calibrationState: "在线演示"
       };
     }
     function showToast(message){
@@ -1845,6 +1895,17 @@
       await poll();
     }
 
+    async function calibrate(){
+      if(state.staticDemo){
+        showToast("在线演示已展示校准流程；本机摄像头模式可完成真实校准");
+        return;
+      }
+      const status = await postJSON("/api/recenter", {});
+      state.status = status;
+      setText("calibrationStatus", "请正视摄像头");
+      showToast("校准已开始：请保持正视摄像头 2 秒");
+    }
+
     function runAction(name){
       const info = actionInfo[name];
       if(!info) return;
@@ -2065,7 +2126,7 @@
       try{
         const check = await fetch("/api/camera-check").then(r => r.json());
         setText("cameraCheck", check.ready ? "可启动" : "缺少 " + check.missing.join("、"));
-        setText("modelCheck", check.modelPath ? "已找到" : "未找到");
+        setText("modelCheck", check.ready ? (check.engine === "mediapipe" ? "MediaPipe 已就绪" : "dlib 已就绪") : "未就绪");
       }catch(e){
         setText("cameraCheck", "检测失败");
         setText("modelCheck", "未知");
@@ -2079,6 +2140,7 @@
         $("apiDot").className = "dot ok";
         setText("apiText", "后端已连接：" + status.mode);
         setText("modePill", "模式 " + status.mode);
+        setText("enginePill", "引擎 " + (status.engine || "--"));
         setText("facePill", "人脸 " + (status.faceDetected ? "已检测" : "未检测"));
         setText("blinkPill", "眨眼 " + status.blinkCount);
         updateControlButtons(status);
@@ -2091,6 +2153,7 @@
         setText("faceStatus", status.faceDetected ? "已检测" : "未检测");
         setText("poseStatus", `${status.pitch} / ${status.yaw} / ${status.roll}`);
         setText("mouthStatus", status.mouthShape);
+        setText("calibrationStatus", status.calibrationState || "待校准");
         setText("pitchText", status.pitch);
         setText("blinkText", status.blinkCount);
         setText("mouthText", status.mouthShape);
@@ -2123,6 +2186,7 @@
         $("apiDot").className = "dot ok";
         setText("apiText", "在线静态演示");
         setText("modePill", "模式 online demo");
+        setText("enginePill", "引擎 online demo");
         setText("facePill", "人脸 本机版可用");
         setText("blinkPill", "眨眼 本机版可用");
         updateControlButtons(status);
@@ -2130,6 +2194,7 @@
         setText("coverControl", "可体验页面");
         setText("backendCheck", "在线演示");
         setText("cameraHint", status.message);
+        setText("calibrationStatus", status.calibrationState);
         if(!state.staticNoticeShown){
           state.staticNoticeShown = true;
           showToast("后端未连接，已切换为在线静态演示");
@@ -2167,6 +2232,7 @@
     $("demoBtn").addEventListener("click", startDemo);
     $("cameraBtn").addEventListener("click", startCamera);
     $("setupCameraBtn").addEventListener("click", startCamera);
+    $("calibrationBtn").addEventListener("click", calibrate);
     $("stopBtn").addEventListener("click", stopBackend);
     $("faceControlBtn").addEventListener("click", toggleFaceControl);
     $("realMouseBtn").addEventListener("click", toggleRealMouse);
