@@ -26,6 +26,7 @@ class WebFaceService:
     def __init__(self, camera_index: int = 0, engine: str = "mediapipe"):
         self.camera_index = camera_index
         self.engine = engine
+        self.active_engine = engine
         self.mode = "demo"
         self.running = False
         self.camera_error = ""
@@ -45,20 +46,32 @@ class WebFaceService:
         self.double_click_enabled = True
         self.scroll_enabled = True
 
-    def _backend(self):
-        return mediapipe_control if self.engine == "mediapipe" else face_control
+    def _selected_engine(self):
+        """Keep the roadshow usable when the new optional package is unavailable."""
+        if self.engine != "mediapipe" or not mediapipe_control.find_missing_dependencies():
+            return self.engine
+
+        dlib_ready = not face_control.find_missing_dependencies()
+        has_model = face_control.resource_path(face_control.MODEL_FILE).exists()
+        return "dlib" if dlib_ready and has_model else "mediapipe"
+
+    def _backend(self, selected_engine: str):
+        return mediapipe_control if selected_engine == "mediapipe" else face_control
 
     def check_ready(self):
-        backend = self._backend()
+        selected_engine = self._selected_engine()
+        backend = self._backend(selected_engine)
         missing = backend.find_missing_dependencies()
         model_path = face_control.resource_path(face_control.MODEL_FILE)
-        needs_dlib_model = self.engine == "dlib"
+        needs_dlib_model = selected_engine == "dlib"
         if needs_dlib_model and not model_path.exists():
             missing.append(face_control.MODEL_FILE)
         return {
             "ready": not missing and (not needs_dlib_model or model_path.exists()),
             "missing": missing,
-            "engine": self.engine,
+            "engine": selected_engine,
+            "requestedEngine": self.engine,
+            "usingFallback": selected_engine != self.engine,
             "modelPath": str(model_path) if needs_dlib_model and model_path.exists() else "",
         }
 
@@ -87,17 +100,18 @@ class WebFaceService:
         import cv2
 
         args = argparse.Namespace(camera=self.camera_index, demo_safe=True, clean_overlay=True)
+        selected_engine = ready["engine"]
         try:
             controller = (
                 mediapipe_control.MediaPipeFaceController(args)
-                if self.engine == "mediapipe"
+                if selected_engine == "mediapipe"
                 else face_control.FaceController(args)
             )
         except Exception as exc:
             with self.lock:
                 self.mode = "demo"
                 self.running = False
-                self.camera_error = f"无法启动 {self.engine} 识别引擎：{exc}"
+                self.camera_error = f"无法启动 {selected_engine} 识别引擎：{exc}"
                 self.message = self.camera_error
             return self.status()
         controller.config.detection_scale = 0.42
@@ -126,6 +140,7 @@ class WebFaceService:
         capture.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
         self.controller = controller
+        self.active_engine = selected_engine
         self.capture = capture
         self.stop_event.clear()
         with self.lock:
@@ -214,7 +229,7 @@ class WebFaceService:
 
             return {
                 "mode": self.mode,
-                "engine": self.engine,
+                "engine": self.active_engine if self.running else self._selected_engine(),
                 "running": self.running,
                 "systemActive": self.control_enabled,
                 "controlEnabled": self.control_enabled,
@@ -252,6 +267,7 @@ class WebFaceService:
             requested_engine = data.get("engine")
             if requested_engine in ("mediapipe", "dlib") and not self.running:
                 self.engine = requested_engine
+                self.active_engine = self._selected_engine()
             if "controlEnabled" in data:
                 self.control_enabled = bool(data["controlEnabled"])
             if "realMouseEnabled" in data:
@@ -410,6 +426,7 @@ def main():
     args = parse_args()
     service.camera_index = args.camera
     service.engine = args.engine
+    service.active_engine = args.engine
     if not INDEX_FILE.exists():
         raise SystemExit(f"Missing frontend file: {INDEX_FILE}")
 
